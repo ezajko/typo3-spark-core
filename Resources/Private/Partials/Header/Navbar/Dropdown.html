@@ -1,15 +1,26 @@
-<li class="nav-item dropdown">
+<li class="nav-item dropdown position-static">
     <div class="d-flex align-items-center">
         <a class="nav-link pe-1 {f:if(condition: item.active, then: 'active')}" href="{item.link}">{item.title}</a>
         <a class="nav-link dropdown-toggle dropdown-toggle-split ps-1" href="#" role="button" data-bs-toggle="dropdown"
             aria-expanded="false">
             <span class="visually-hidden">Toggle Dropdown</span>
         </a>
-        <ul class="dropdown-menu shadow-lg border-0">
-            <f:for each="{item.children}" as="child">
-                <li><a class="dropdown-item {f:if(condition: child.active, then: 'active')}"
-                        href="{child.link}">{child.title}</a></li>
-            </f:for>
-        </ul>
+        <div class="dropdown-menu w-100 shadow-lg border-0 mt-0">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-md-2 g-3 py-4">
+                    <f:for each="{item.children}" as="child">
+                        <div class="col">
+                            <a class="d-flex align-items-center justify-content-between h-100 p-3 border border-2 text-decoration-none {f:if(condition: child.active, then: 'border-primary bg-primary-subtle', else: 'border-light-subtle')}"
+                                href="{child.link}">
+                                <span class="fw-bold text-uppercase fs-5 {f:if(condition: child.active, then: 'text-primary', else: 'text-body')}">
+                                    {child.title}
+                                </span>
+                                <i class="bi bi-arrow-right fs-4 text-primary" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </f:for>
+                </div>
+            </div>
+        </div>
     </div>
 </li>
