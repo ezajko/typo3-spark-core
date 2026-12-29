@@ -1,8 +1,8 @@
 <footer class="site-footer">
     <div class="container pt-5 pb-4">
         <div class="row">
-            <!-- 1. Identity / About (3 cols) -->
-            <div class="col-lg-3 col-md-6 mb-4">
+            <!-- 1. Identity / About -->
+            <div class="col-lg-4 col-md-6 mb-4">
                 <div class="site-footer-logos mb-3 d-flex align-items-center gap-3">
                     <!-- Parent Icon/Logo -->
                     <div class="site-footer-logo-icon"
@@ -77,8 +77,8 @@
                 </div>
             </div>
 
-            <!-- 2. Contact Info (3 cols) -->
-            <div class="col-lg-3 col-md-6 mb-4">
+            <!-- 2. Contact Info -->
+            <div class="col-lg-4 col-md-6 mb-4">
                 <h5>
                     <f:translate key="footer.contact" extensionName="spark_core" />
                 </h5>
@@ -110,8 +110,8 @@
                 </f:if>
             </div>
 
-            <!-- 3. Quick Links (3 cols) -->
-            <div class="col-lg-3 col-md-6 mb-4">
+            <!-- 3. Quick Links -->
+            <div class="col-lg-4 col-md-6 mb-4">
                 <h5>
                     <f:translate key="footer.quick_links" extensionName="spark_core" />
                 </h5>
@@ -124,34 +124,44 @@
                 </f:if>
             </div>
 
-            <!-- 4. Legal / PIDS (3 cols) -->
-            <div class="col-lg-3 col-md-6 mb-4">
-                <h5>
-                    <f:translate key="footer.links" extensionName="spark_core" />
-                </h5>
-                <ul class="list-unstyled">
-                    <li class="mb-2">
-                        <f:link.typolink parameter="{site.configuration.pidCorruption -> f:or(alternative: '#')}">
-                            <f:translate key="footer.pid_corruption" extensionName="spark_core" />
-                        </f:link.typolink>
-                    </li>
-                    <li class="mb-2">
-                        <f:link.typolink parameter="{site.configuration.pidPrivacy -> f:or(alternative: '#')}">
-                            <f:translate key="footer.pid_privacy" extensionName="spark_core" />
-                        </f:link.typolink>
-                    </li>
-                    <li class="mb-2">
-                        <f:link.typolink parameter="{site.configuration.pidAccessibility -> f:or(alternative: '#')}">
-                            <f:translate key="footer.pid_accessibility" extensionName="spark_core" />
-                        </f:link.typolink>
-                    </li>
-                    <li class="mb-2">
-                        <f:link.typolink parameter="{site.configuration.pidTerms -> f:or(alternative: '#')}">
-                            <f:translate key="footer.pid_terms" extensionName="spark_core" />
-                        </f:link.typolink>
-                    </li>
-                </ul>
-            </div>
+            <!-- 4. Legal / PIDS (only when configured) -->
+            <f:if condition="{site.configuration.pidCorruption} || {site.configuration.pidPrivacy} || {site.configuration.pidAccessibility} || {site.configuration.pidTerms}">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>
+                        <f:translate key="footer.links" extensionName="spark_core" />
+                    </h5>
+                    <ul class="list-unstyled">
+                        <f:if condition="{site.configuration.pidCorruption} && {site.configuration.pidCorruption} != '#'">
+                            <li class="mb-2">
+                                <f:link.typolink parameter="{site.configuration.pidCorruption}">
+                                    <f:translate key="footer.pid_corruption" extensionName="spark_core" />
+                                </f:link.typolink>
+                            </li>
+                        </f:if>
+                        <f:if condition="{site.configuration.pidPrivacy} && {site.configuration.pidPrivacy} != '#'">
+                            <li class="mb-2">
+                                <f:link.typolink parameter="{site.configuration.pidPrivacy}">
+                                    <f:translate key="footer.pid_privacy" extensionName="spark_core" />
+                                </f:link.typolink>
+                            </li>
+                        </f:if>
+                        <f:if condition="{site.configuration.pidAccessibility} && {site.configuration.pidAccessibility} != '#'">
+                            <li class="mb-2">
+                                <f:link.typolink parameter="{site.configuration.pidAccessibility}">
+                                    <f:translate key="footer.pid_accessibility" extensionName="spark_core" />
+                                </f:link.typolink>
+                            </li>
+                        </f:if>
+                        <f:if condition="{site.configuration.pidTerms} && {site.configuration.pidTerms} != '#'">
+                            <li class="mb-2">
+                                <f:link.typolink parameter="{site.configuration.pidTerms}">
+                                    <f:translate key="footer.pid_terms" extensionName="spark_core" />
+                                </f:link.typolink>
+                            </li>
+                        </f:if>
+                    </ul>
+                </div>
+            </f:if>
         </div>
     </div>
 
