@@ -78,11 +78,14 @@
 
             <!-- Search Box -->
             <div class="p-3">
-                <form class="d-flex" role="search">
+                <form class="d-flex" role="search" method="get" action="{f:uri.page(pageUid: 873)}">
+                    <input type="hidden" name="tx_indexedsearch_pi2[action]" value="search" />
+                    <input type="hidden" name="tx_indexedsearch_pi2[controller]" value="Search" />
                     <div class="input-group">
                         <span class="input-group-text bg-dark border-secondary text-white-50"><i
                                 class="bi bi-search"></i></span>
                         <input class="form-control bg-dark border-secondary text-white shadow-none" type="search"
+                            name="tx_indexedsearch_pi2[search][sword]"
                             placeholder="{f:translate(key: 'nav.search_placeholder', extensionName: 'spark_core')}"
                             aria-label="{f:translate(key: 'nav.search_label', extensionName: 'spark_core')}" />
                     </div>
