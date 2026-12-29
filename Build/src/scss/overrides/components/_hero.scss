@@ -150,6 +150,59 @@
 // Keeping specific Hero Carousel stuff if it was unique in _ez-hero.scss
 // _ez-hero.scss had .ez-hero-carousel style.
 .hero-carousel {
+    // Keep homepage hero slides at a consistent height regardless of title/teaser length
+    .hero {
+        .hero-content {
+            padding-top: $site-theme-spacing-lg;
+            padding-bottom: $site-theme-spacing-lg;
+        }
+
+        .hero-title {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+            margin-bottom: $site-theme-spacing-md;
+
+            @include media-breakpoint-up(md) {
+                -webkit-line-clamp: 3;
+            }
+        }
+
+        .hero-subtitle {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            font-size: 1rem;
+            margin-bottom: 0;
+
+            p {
+                display: inline;
+                margin: 0;
+            }
+
+            @include media-breakpoint-up(md) {
+                font-size: 1.125rem;
+            }
+        }
+
+        .hero-cta {
+            margin-top: $site-theme-spacing-md;
+        }
+    }
+
+    .hero-md {
+        height: 24rem;
+        min-height: 24rem;
+
+        @media (max-width: 767.98px) {
+            height: 20rem;
+            min-height: 20rem;
+        }
+    }
+
     .carousel-caption {
         background: rgba(0, 0, 0, 0.5);
         padding: $site-theme-spacing-lg;
