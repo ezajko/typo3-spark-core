@@ -15,11 +15,11 @@
     <f:if condition="{row.headerOnly} == 0">
         <p class="tx-indexedsearch-description">{row.description -> f:format.raw()}</p>
         <div class="tx-indexedsearch-meta tx-indexedsearch-info">
-            <span class="tx-indexedsearch-text-item-path">
+            <div class="tx-indexedsearch-text-item-path d-inline-flex align-items-baseline">
                 <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>
                 <span class="visually-hidden"><f:translate key="result.path" extensionName="IndexedSearch" />: </span>
-                <span class="tx-indexedsearch-path">{row.path -> f:format.raw()}</span>
-            </span>
+                <div class="tx-indexedsearch-path">{row.path -> f:format.raw()}</div>
+            </div>
             <f:if condition="{row.created}">
                 <span class="tx-indexedsearch-text-item-crdate">
                     <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>
