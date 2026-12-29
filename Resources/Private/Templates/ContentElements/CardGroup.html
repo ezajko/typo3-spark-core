@@ -11,8 +11,16 @@
             </div>
         </f:then>
         <f:else>
+            <f:if condition="{data.tx_spark_columns} == 5">
+                <f:then>
+                    <f:variable name="columnClasses">row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5</f:variable>
+                </f:then>
+                <f:else>
+                    <f:variable name="columnClasses">{f:if(condition: data.tx_spark_columns, then: 'row-cols-md-{data.tx_spark_columns}', else: 'row-cols-md-3')}</f:variable>
+                </f:else>
+            </f:if>
             <div
-                class="row row-cols-1 {f:if(condition: data.tx_spark_columns, then: 'row-cols-md-{data.tx_spark_columns}', else: 'row-cols-md-3')} {data.tx_spark_gutter_x} {data.tx_spark_gutter_y} {data.tx_spark_valign} {data.tx_spark_padding_x} {data.tx_spark_padding_y}">
+                class="row {columnClasses} {data.tx_spark_gutter_x} {data.tx_spark_gutter_y} {data.tx_spark_valign} {data.tx_spark_padding_x} {data.tx_spark_padding_y}">
                 <f:for each="{children_200}" as="child">
                     <div class="col">
                         <f:format.raw>{child.renderedContent}</f:format.raw>
