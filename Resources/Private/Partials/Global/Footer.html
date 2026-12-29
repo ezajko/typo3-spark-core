@@ -50,9 +50,7 @@
                     <h5>{site.configuration.institutionName -> f:or(alternative: 'Spark Design System')}</h5>
                 </div>
                 <p>
-                    {site.configuration.footerText -> f:or(alternative: 'Elektrotehnički fakultet Univerziteta u
-                    Sarajevu je vodeća obrazovna i naučno-istraživačka institucija u oblasti elektrotehnike, računarstva
-                    i telekomunikacija.')}
+                    <f:translate key="footer.description" extensionName="spark_core" />
                 </p>
                 <div class="site-footer-social mt-4">
                     <f:if condition="{site.configuration.socialFacebook}">
@@ -169,8 +167,7 @@
     <div class="site-footer-bottom">
         <div class="container">
             <div class="text-center">
-                <p class="mb-0">&copy; <f:format.date format="Y">now</f:format.date> {site.configuration.copyrightText
-                    -> f:or(alternative: 'ETF UNSA')}.
+                <p class="mb-0">&copy; <f:format.date format="Y">now</f:format.date> <f:translate key="footer.copyright_holder" extensionName="spark_core" />.
                     <f:translate key="footer.copyright_rights" extensionName="spark_core" />
                 </p>
             </div>

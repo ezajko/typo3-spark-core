@@ -27,6 +27,12 @@
             <trans-unit id="footer.copyright_rights">
                 <source>All rights reserved.</source>
             </trans-unit>
+            <trans-unit id="footer.copyright_holder">
+                <source>Faculty of Electrical Engineering, University of Sarajevo</source>
+            </trans-unit>
+            <trans-unit id="footer.description">
+                <source>The Faculty of Electrical Engineering of the University of Sarajevo is a leading educational and scientific research institution in the fields of electrical engineering, computer science and telecommunications.</source>
+            </trans-unit>
             <trans-unit id="nav.menu">
                 <source>Menu</source>
             </trans-unit>
