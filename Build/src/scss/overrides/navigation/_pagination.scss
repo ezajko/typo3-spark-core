@@ -40,8 +40,8 @@
         &.active .page-link {
             z-index: 3;
             color: #fff;
-            background-color: var(--site-theme-color);
-            border-color: var(--site-theme-color);
+            background-color: var(--site-theme-fill);
+            border-color: var(--site-theme-fill);
         }
 
         // Disabled State
@@ -72,8 +72,8 @@
         }
 
         &.active .page-link {
-            background-color: var(--site-theme-color);
-            border-color: var(--site-theme-color);
+            background-color: var(--site-theme-fill);
+            border-color: var(--site-theme-fill);
             color: #fff;
         }
 

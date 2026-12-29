@@ -83,7 +83,7 @@
     .site-brand-sup {
         font-size: 0.85rem;
         text-transform: uppercase;
-        color: $site-theme-text-muted;
+        color: var(--bs-secondary-color);
         font-weight: $site-theme-font-weight-medium;
 
         margin-bottom: 2px;
@@ -166,7 +166,7 @@
 
     .mobile-menu-header {
         padding: $site-theme-spacing-md;
-        background-color: var(--bs-primary);
+        background-color: var(--site-theme-fill);
         color: white;
         display: flex;
         justify-content: space-between;
@@ -225,21 +225,21 @@
 
                 &:hover {
                     background-color: var(--bs-tertiary-bg);
-                    color: $site-theme-color-primary;
+                    color: var(--site-theme-color);
                 }
             }
         }
 
         .arrow {
             font-weight: bold;
-            color: #999;
+            color: var(--bs-secondary-color);
         }
 
         .back-item {
             background-color: var(--bs-tertiary-bg);
 
             a {
-                color: $site-theme-text-muted;
+                color: var(--bs-secondary-color);
                 font-size: 0.9rem;
             }
         }
@@ -254,7 +254,7 @@
     left: -9999px;
     z-index: 999;
     padding: $site-theme-spacing-sm $site-theme-spacing-md;
-    background-color: var(--bs-primary);
+    background-color: var(--site-theme-fill);
     color: white;
     text-decoration: none;
 

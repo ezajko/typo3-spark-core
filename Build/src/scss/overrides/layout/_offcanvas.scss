@@ -30,6 +30,17 @@
     }
 }
 
+// Forced dark offcanvas (e.g. slim mobile menu) must keep light title text
+.offcanvas.text-bg-dark {
+    .offcanvas-header {
+        border-bottom-color: rgba(255, 255, 255, 0.2);
+
+        .offcanvas-title {
+            color: #fff;
+        }
+    }
+}
+
 // Dark Mode Support
 [data-bs-theme="dark"] .offcanvas {
     background-color: var(--site-theme-bg-dark);

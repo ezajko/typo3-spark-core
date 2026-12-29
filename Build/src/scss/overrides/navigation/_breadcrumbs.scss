@@ -50,7 +50,7 @@
 [data-bs-theme="dark"] .breadcrumb {
     .breadcrumb-item {
         a {
-            color: var(--site-theme-text-muted);
+            color: $site-theme-text-muted-dark;
 
             &:hover {
                 color: var(--site-theme-color);

@@ -55,7 +55,7 @@
 
     // XS - 7.5rem (120px)
     &.banner-xs {
-        height: var(--banner-height-xs);
+        min-height: var(--banner-height-xs);
 
         .banner-title,
         h1,
@@ -68,17 +68,35 @@
 
     // SM - 15rem (240px)
     &.banner-sm {
-        height: var(--banner-height-sm);
+        min-height: var(--banner-height-sm);
     }
 
     // MD - 24rem (384px)
     &.banner-md {
-        height: var(--banner-height-md);
+        min-height: var(--banner-height-md);
     }
 
     // LG - 30rem (480px)
     &.banner-lg {
-        height: var(--banner-height-lg);
+        min-height: var(--banner-height-lg);
+    }
+
+    @media (max-width: 767.98px) {
+        &.banner-sm {
+            min-height: 10rem;
+        }
+
+        &.banner-md {
+            min-height: 14rem;
+        }
+
+        &.banner-lg {
+            min-height: 18rem;
+        }
+
+        .banner-content {
+            padding: $site-theme-spacing-sm;
+        }
     }
 
     // XL - Full Screen

@@ -31,27 +31,34 @@
         position: relative;
         z-index: 2;
         text-align: center;
-        padding: $site-theme-spacing-xxl;
+        padding: $site-theme-spacing-xl $site-theme-spacing-md;
+
+        @include media-breakpoint-up(md) {
+            padding: $site-theme-spacing-xxl;
+        }
     }
 
     .hero-title {
-        font-size: 3rem;
+        font-size: clamp(1.75rem, 4vw, 3rem);
         font-weight: $site-theme-font-weight-bold;
-        margin-bottom: $site-theme-spacing-lg;
+        margin-bottom: $site-theme-spacing-md;
         text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        overflow-wrap: anywhere;
 
         @include media-breakpoint-up(md) {
             font-size: 4rem;
+            margin-bottom: $site-theme-spacing-lg;
         }
     }
 
     .hero-subtitle {
-        font-size: 1.5rem;
-        margin-bottom: $site-theme-spacing-xl;
+        font-size: 1.125rem;
+        margin-bottom: $site-theme-spacing-lg;
         text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 
         @include media-breakpoint-up(md) {
-            font-size: 2rem;
+            font-size: 1.5rem;
+            margin-bottom: $site-theme-spacing-xl;
         }
     }
 
@@ -96,14 +103,22 @@
 // MD - 24rem (384px)
 .hero-md {
     min-height: 24rem;
+
+    @media (max-width: 767.98px) {
+        min-height: 18rem;
+    }
 }
 
 // LG - 30rem (480px)
 .hero-lg {
     min-height: 30rem;
 
+    @media (max-width: 767.98px) {
+        min-height: 22rem;
+    }
+
     .hero-title {
-        font-size: 3.5rem;
+        font-size: clamp(1.75rem, 5vw, 3.5rem);
 
         @include media-breakpoint-up(md) {
             font-size: 4.5rem;
@@ -114,6 +129,7 @@
 // XL - Full Screen
 .hero-xl {
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 // Legacy support (map 'full' to xl)

@@ -67,7 +67,7 @@ $frame-margin-y: 1.5rem !default;
 // Backgrounds
 // These should integrate with our theme
 .frame-background-primary {
-    background-color: var(--bs-primary);
+    background-color: var(--site-theme-fill);
     color: var(--bs-white);
     --bs-heading-color: var(--bs-white);
 }
@@ -78,18 +78,15 @@ $frame-margin-y: 1.5rem !default;
     --bs-heading-color: var(--bs-white);
 }
 
-.frame-background-light {
-    background-color: var(--bs-light);
+.frame-background-light,
+.frame-background-grey {
+    background-color: var(--bs-tertiary-bg);
     color: var(--bs-body-color);
+    --bs-heading-color: var(--bs-body-color);
 }
 
 .frame-background-dark {
     background-color: var(--bs-dark);
     color: var(--bs-white);
     --bs-heading-color: var(--bs-white);
-}
-
-.frame-background-grey {
-    background-color: var(--bs-gray-100);
-    color: var(--bs-body-color);
 }

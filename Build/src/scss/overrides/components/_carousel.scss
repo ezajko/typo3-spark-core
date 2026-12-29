@@ -49,14 +49,14 @@
 
     .active {
         opacity: 1;
-        background-color: var(--bs-primary);
+        background-color: var(--site-theme-fill);
     }
 }
 
 // Control Customization
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
-    background-color: var(--bs-primary);
+    background-color: var(--site-theme-fill);
     border-radius: 0;
     background-size: 50%, 50%;
 }

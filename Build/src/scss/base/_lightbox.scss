@@ -11,21 +11,20 @@
 
 .glightbox-container {
     z-index: 1060 !important; // Bootstrap Modal is 1055, Offcanvas 1045
-
+    
     // Customize overlay background if needed
     .goverlay {
         background: rgba(0, 0, 0, 0.9);
     }
-
+    
     // Customize close button
     .gclose {
         opacity: 0.8;
-
         &:hover {
             opacity: 1;
         }
     }
-
+    
     // Caption styling
     .gslide-desc {
         font-family: var(--bs-font-sans-serif);

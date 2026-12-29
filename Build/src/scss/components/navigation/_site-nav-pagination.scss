@@ -40,8 +40,8 @@
 
         &.active {
             .page-link {
-                background-color: var(--bs-primary);
-                border-color: var(--bs-primary);
+                background-color: var(--site-theme-fill);
+                border-color: var(--site-theme-fill);
                 color: white;
             }
         }

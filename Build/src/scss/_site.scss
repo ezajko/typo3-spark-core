@@ -17,8 +17,8 @@
 // 3. Vendor / Bootstrap Core
 @import "bootstrap/scss/variables"; // Standard Bootstrap variables (will use our overrides)
 @import "bootstrap/scss/mixins";
-@import 'base/bootstrap-overrides'; // CSS Variables & Runtime overrides
 @import "bootstrap/scss/bootstrap"; // Import all Bootstrap styles
+@import 'base/bootstrap-overrides'; // CSS Variables & Runtime overrides
 @import "bootstrap-icons/font/bootstrap-icons.css";
 @import "glightbox/dist/css/glightbox.min.css"; // GLightbox Core
 

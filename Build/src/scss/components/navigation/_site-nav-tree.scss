@@ -22,7 +22,7 @@
 .site-nav-tree .nav-item .nav {
     padding-left: 0.5rem;
     /* Reduced from 1rem */
-    border-left: 1px solid #e9ecef;
+    border-left: 1px solid var(--bs-border-color);
     margin-left: 0.25rem;
     /* Reduced from 0.5rem */
 }

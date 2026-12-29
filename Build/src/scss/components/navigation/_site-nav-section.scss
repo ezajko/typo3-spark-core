@@ -27,7 +27,7 @@
         }
 
         &--active {
-            background-color: var(--bs-primary);
+            background-color: var(--site-theme-fill);
             color: white;
 
             .ez-list-item__title {
@@ -35,7 +35,7 @@
             }
 
             &:hover {
-                background-color: var(--bs-primary); // Keep solid on hover
+                background-color: var(--site-theme-fill); // Keep solid on hover
                 color: white;
                 transform: none;
             }

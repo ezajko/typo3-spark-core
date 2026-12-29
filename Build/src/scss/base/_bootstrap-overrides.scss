@@ -10,6 +10,11 @@
     --site-theme-hover: #{$blue-800};
     --site-theme-active: #{$blue-900};
 
+    // Brand fill color for solid surfaces/buttons (kept dark for white text in both modes)
+    --site-theme-fill: #{$site-theme-brand-blue};
+    --site-theme-fill-hover: #{$blue-800};
+    --site-theme-fill-active: #{$blue-900};
+
     --site-theme-color-rgb: #{red($site-theme-brand-blue)},
     #{green($site-theme-brand-blue)},
     #{blue($site-theme-brand-blue)};
@@ -17,6 +22,8 @@
     // Mappings
     --bs-primary: var(--site-theme-color);
     --bs-primary-rgb: var(--site-theme-color-rgb);
+    --bs-link-color-rgb: var(--site-theme-color-rgb);
+    --bs-link-hover-color-rgb: var(--site-theme-color-rgb);
 
     // ... (Radius, Standard Colors Unchanged) ...
     // Disable Rounded Corners
@@ -69,6 +76,16 @@
     --bs-font-serif: #{$site-theme-font-family-serif};
     --bs-font-monospace: #{$site-theme-font-family-mono};
     --bs-body-font-family: #{$site-theme-font-family-base};
+
+    // Shared semantic tokens (used by component dark-mode rules)
+    --site-theme-text-muted: #{$site-theme-text-muted};
+    --site-theme-text-dark: #{$site-theme-text-dark};
+    --site-theme-bg-dark: #{$site-theme-bg-dark};
+    --site-theme-bg-dark-secondary: #{$site-theme-bg-dark-secondary};
+    --site-theme-border-dark: #{$site-theme-border-dark};
+    --site-theme-shadow-sm: #{$site-theme-shadow-sm};
+    --site-theme-shadow: #{$site-theme-shadow};
+    --site-theme-shadow-lg: #{$site-theme-shadow-lg};
 }
 
 // ... (Rest of file unchanged until end) ...
@@ -93,13 +110,16 @@
 
 .btn-outline-primary {
     --bs-btn-color: var(--site-theme-color);
-    // ...
+}
 
-    // 2. Dynamic Theme Overrides
-    [data-site-theme="teal"] {
+// 2. Dynamic Theme Overrides
+[data-site-theme="teal"] {
         --site-theme-color: #{$teal-700};
         --site-theme-hover: #{$teal-800};
         --site-theme-active: #{$teal-900};
+        --site-theme-fill: #{$teal-700};
+        --site-theme-fill-hover: #{$teal-800};
+        --site-theme-fill-active: #{$teal-900};
 
         --site-theme-color-rgb: #{red($teal-700)},
         #{green($teal-700)},
@@ -125,6 +145,9 @@
         --site-theme-color: #{$green-700};
         --site-theme-hover: #{$green-800};
         --site-theme-active: #{$green-900};
+        --site-theme-fill: #{$green-700};
+        --site-theme-fill-hover: #{$green-800};
+        --site-theme-fill-active: #{$green-900};
 
         --site-theme-color-rgb: #{red($green-700)},
         #{green($green-700)},
@@ -150,6 +173,9 @@
         --site-theme-color: #{$purple-700};
         --site-theme-hover: #{$purple-800};
         --site-theme-active: #{$purple-900};
+        --site-theme-fill: #{$purple-700};
+        --site-theme-fill-hover: #{$purple-800};
+        --site-theme-fill-active: #{$purple-900};
 
         --site-theme-color-rgb: #{red($purple-700)},
         #{green($purple-700)},
@@ -175,6 +201,9 @@
         --site-theme-color: #{$orange-600};
         --site-theme-hover: #{$orange-700};
         --site-theme-active: #{$orange-800};
+        --site-theme-fill: #{$orange-600};
+        --site-theme-fill-hover: #{$orange-700};
+        --site-theme-fill-active: #{$orange-800};
 
         --site-theme-color-rgb: #{red($orange-600)},
         #{green($orange-600)},
@@ -200,6 +229,9 @@
         --site-theme-color: #{$red-700};
         --site-theme-hover: #{$red-800};
         --site-theme-active: #{$red-900};
+        --site-theme-fill: #{$red-700};
+        --site-theme-fill-hover: #{$red-800};
+        --site-theme-fill-active: #{$red-900};
 
         --site-theme-color-rgb: #{red($red-700)},
         #{green($red-700)},
@@ -225,6 +257,9 @@
         --site-theme-color: #{$blue-700};
         --site-theme-hover: #{$blue-800};
         --site-theme-active: #{$blue-900};
+        --site-theme-fill: #{$blue-700};
+        --site-theme-fill-hover: #{$blue-800};
+        --site-theme-fill-active: #{$blue-900};
 
         --site-theme-color-rgb: #{red($blue-700)},
         #{green($blue-700)},
@@ -257,6 +292,9 @@
         --site-theme-color: #{$ez-hc-black};
         --site-theme-hover: #{$black-800};
         --site-theme-active: #{$black-800};
+        --site-theme-fill: #{$ez-hc-black};
+        --site-theme-fill-hover: #{$black-800};
+        --site-theme-fill-active: #{$black-800};
         --site-theme-color-rgb: 0, 0, 0;
 
         --bs-secondary: #000000;
@@ -277,6 +315,9 @@
             --site-theme-color: #{$ez-hc-yellow};
             --site-theme-hover: #{$yellow-600}; // Darker yellow on hover
             --site-theme-active: #{$yellow-500};
+            --site-theme-fill: #{$ez-hc-yellow};
+            --site-theme-fill-hover: #{$yellow-600};
+            --site-theme-fill-active: #{$yellow-500};
             --site-theme-color-rgb: 255, 215, 0;
 
             --bs-secondary: #{$ez-hc-yellow};
@@ -409,50 +450,92 @@
     }
 
     // Dark Mode Overrides
-    [data-bs-theme="dark"] {
-        --bs-body-color: #{$secondary-200};
-        --bs-body-bg: #{$secondary-900};
-        --bs-border-color: #{$secondary-700};
-        --bs-border-color-translucent: rgba(255, 255, 255, 0.15);
+[data-bs-theme="dark"] {
+    --bs-body-color: #{$secondary-200};
+    --bs-body-bg: #{$secondary-900};
+    --bs-border-color: #{$secondary-700};
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.15);
 
-        // Utilities overrides
-        .text-muted {
-            color: #{$secondary-500} !important;
-        }
+    // Accessible Link Color for Dark Mode (Lighter Accent)
+    --bs-link-color: var(--site-theme-color);
+    --bs-link-hover-color: var(--site-theme-hover);
 
-        .bg-light {
-            background-color: #{$secondary-1000} !important;
-            color: #{$secondary-200} !important;
-        }
+    // Card Footer / Subtle Surface Background in Dark Mode
+    --bs-tertiary-bg: #{$secondary-1000};
 
-        .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
+    // Dark-mode muted text token
+    --site-theme-text-muted: #{$site-theme-text-muted-dark};
 
-        // Accessible Link Color for Dark Mode (Lighter Blue)
-        // Now dynamic based on theme if set, otherwise fallback
-        --bs-link-color: var(--site-theme-color);
-        --bs-link-hover-color: var(--site-theme-hover);
+    // Utilities overrides
+    .text-muted {
+        color: #{$secondary-500} !important;
+    }
 
-        // Card Footer Background in Dark Mode
-        --bs-tertiary-bg: #{$secondary-1000};
+    .text-secondary {
+        color: #{$secondary-400} !important;
+    }
+
+    .text-dark:not(.badge):not(.btn) {
+        color: var(--bs-body-color) !important;
+    }
+
+    .bg-light {
+        background-color: #{$secondary-1000} !important;
+        color: #{$secondary-200} !important;
+    }
+
+    .bg-white {
+        background-color: var(--bs-body-bg) !important;
+    }
+
+    .badge.bg-light {
+        background-color: #{$secondary-800} !important;
+        color: #{$secondary-100} !important;
+    }
+
+    .table-light {
+        --bs-table-color: var(--bs-body-color);
+        --bs-table-bg: transparent;
+        --bs-table-border-color: var(--bs-border-color);
+        color: var(--bs-table-color);
+    }
+
+    .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    .btn-outline-secondary {
+        --bs-btn-color: #{$secondary-400};
+        --bs-btn-border-color: #{$secondary-400};
+        --bs-btn-hover-bg: #{$secondary-400};
+        --bs-btn-hover-border-color: #{$secondary-400};
+        --bs-btn-hover-color: #{$secondary-1000};
+        --bs-btn-active-bg: #{$secondary-300};
+        --bs-btn-active-border-color: #{$secondary-300};
+        --bs-btn-active-color: #{$secondary-1000};
+        --bs-btn-disabled-color: #{$secondary-500};
+        --bs-btn-disabled-border-color: #{$secondary-600};
     }
 }
 
 // Override Button Colors (Explicit Tonal Logic)
 .btn-primary {
-    --bs-btn-bg: var(--site-theme-color);
-    --bs-btn-border-color: var(--site-theme-color);
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--site-theme-fill);
+    --bs-btn-border-color: var(--site-theme-fill);
 
     // Explicit Hover Variables instead of filter
-    --bs-btn-hover-bg: var(--site-theme-hover);
-    --bs-btn-hover-border-color: var(--site-theme-hover);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--site-theme-fill-hover);
+    --bs-btn-hover-border-color: var(--site-theme-fill-hover);
 
-    --bs-btn-active-bg: var(--site-theme-active);
-    --bs-btn-active-border-color: var(--site-theme-active);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--site-theme-fill-active);
+    --bs-btn-active-border-color: var(--site-theme-fill-active);
 
-    --bs-btn-disabled-bg: var(--site-theme-color);
-    --bs-btn-disabled-border-color: var(--site-theme-color);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--site-theme-fill);
+    --bs-btn-disabled-border-color: var(--site-theme-fill);
 
     // Remove filter override
     &:hover {
@@ -481,10 +564,12 @@
 .btn-outline-primary {
     --bs-btn-color: var(--site-theme-color);
     --bs-btn-border-color: var(--site-theme-color);
-    --bs-btn-hover-bg: var(--site-theme-color);
-    --bs-btn-hover-border-color: var(--site-theme-color);
-    --bs-btn-active-bg: var(--site-theme-color);
-    --bs-btn-active-border-color: var(--site-theme-color);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--site-theme-fill);
+    --bs-btn-hover-border-color: var(--site-theme-fill);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--site-theme-fill-hover);
+    --bs-btn-active-border-color: var(--site-theme-fill-hover);
 }
 
 // Override Text Colors
@@ -498,7 +583,12 @@
 
 // Override Background Colors
 .bg-primary {
-    background-color: var(--site-theme-color) !important;
+    background-color: var(--site-theme-fill) !important;
+}
+
+.text-bg-primary {
+    background-color: var(--site-theme-fill) !important;
+    color: #fff !important;
 }
 
 .bg-secondary {

@@ -48,14 +48,14 @@
     .cta-description {
         margin-bottom: $site-theme-spacing-lg;
         font-size: 1.1rem;
-        color: $site-theme-text-muted;
+        color: var(--bs-secondary-color);
         max-width: 50rem; // 800px
     }
 
     // Variants
     &.cta-primary {
-        background-color: var(--bs-primary);
-        border-color: var(--bs-primary);
+        background-color: var(--site-theme-fill);
+        border-color: var(--site-theme-fill);
         color: white;
 
         .cta-title {
