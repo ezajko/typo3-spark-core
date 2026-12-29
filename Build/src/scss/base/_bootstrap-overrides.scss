@@ -14,6 +14,9 @@
     --site-theme-fill: #{$site-theme-brand-blue};
     --site-theme-fill-hover: #{$blue-800};
     --site-theme-fill-active: #{$blue-900};
+    --site-theme-fill-rgb: #{red($site-theme-brand-blue)},
+    #{green($site-theme-brand-blue)},
+    #{blue($site-theme-brand-blue)};
 
     --site-theme-color-rgb: #{red($site-theme-brand-blue)},
     #{green($site-theme-brand-blue)},
@@ -120,6 +123,9 @@
         --site-theme-fill: #{$teal-700};
         --site-theme-fill-hover: #{$teal-800};
         --site-theme-fill-active: #{$teal-900};
+        --site-theme-fill-rgb: #{red($teal-700)},
+        #{green($teal-700)},
+        #{blue($teal-700)};
 
         --site-theme-color-rgb: #{red($teal-700)},
         #{green($teal-700)},
@@ -148,6 +154,9 @@
         --site-theme-fill: #{$green-700};
         --site-theme-fill-hover: #{$green-800};
         --site-theme-fill-active: #{$green-900};
+        --site-theme-fill-rgb: #{red($green-700)},
+        #{green($green-700)},
+        #{blue($green-700)};
 
         --site-theme-color-rgb: #{red($green-700)},
         #{green($green-700)},
@@ -176,6 +185,9 @@
         --site-theme-fill: #{$purple-700};
         --site-theme-fill-hover: #{$purple-800};
         --site-theme-fill-active: #{$purple-900};
+        --site-theme-fill-rgb: #{red($purple-700)},
+        #{green($purple-700)},
+        #{blue($purple-700)};
 
         --site-theme-color-rgb: #{red($purple-700)},
         #{green($purple-700)},
@@ -204,6 +216,9 @@
         --site-theme-fill: #{$orange-600};
         --site-theme-fill-hover: #{$orange-700};
         --site-theme-fill-active: #{$orange-800};
+        --site-theme-fill-rgb: #{red($orange-600)},
+        #{green($orange-600)},
+        #{blue($orange-600)};
 
         --site-theme-color-rgb: #{red($orange-600)},
         #{green($orange-600)},
@@ -232,6 +247,9 @@
         --site-theme-fill: #{$red-700};
         --site-theme-fill-hover: #{$red-800};
         --site-theme-fill-active: #{$red-900};
+        --site-theme-fill-rgb: #{red($red-700)},
+        #{green($red-700)},
+        #{blue($red-700)};
 
         --site-theme-color-rgb: #{red($red-700)},
         #{green($red-700)},
@@ -260,6 +278,9 @@
         --site-theme-fill: #{$blue-700};
         --site-theme-fill-hover: #{$blue-800};
         --site-theme-fill-active: #{$blue-900};
+        --site-theme-fill-rgb: #{red($blue-700)},
+        #{green($blue-700)},
+        #{blue($blue-700)};
 
         --site-theme-color-rgb: #{red($blue-700)},
         #{green($blue-700)},
@@ -295,6 +316,7 @@
         --site-theme-fill: #{$ez-hc-black};
         --site-theme-fill-hover: #{$black-800};
         --site-theme-fill-active: #{$black-800};
+        --site-theme-fill-rgb: 0, 0, 0;
         --site-theme-color-rgb: 0, 0, 0;
 
         --bs-secondary: #000000;
@@ -318,6 +340,7 @@
             --site-theme-fill: #{$ez-hc-yellow};
             --site-theme-fill-hover: #{$yellow-600};
             --site-theme-fill-active: #{$yellow-500};
+            --site-theme-fill-rgb: 255, 215, 0;
             --site-theme-color-rgb: 255, 215, 0;
 
             --bs-secondary: #{$ez-hc-yellow};
