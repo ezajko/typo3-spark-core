@@ -1,3 +1,8 @@
+config {
+    index_enable = 1
+    index_externals = 0
+}
+
 # Helper object to fetch page title by UID (passed as current value)
 lib.pageTitle = RECORDS
 lib.pageTitle {
