@@ -1,0 +1,1 @@
+(function(){try{var e=localStorage.getItem("ez-mode")||"light",t=localStorage.getItem("ez-theme")||"blue";document.documentElement.setAttribute("data-bs-theme",e),document.documentElement.setAttribute("data-site-theme",t)}catch{}})();

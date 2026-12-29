@@ -10,6 +10,7 @@ export default defineConfig({
             input: {
                 site: resolve(__dirname, 'src/scss/_site.scss'),
                 main: resolve(__dirname, 'src/scripts/main.js'),
+                'theme-init': resolve(__dirname, 'src/scripts/theme-init.js'),
             },
             output: {
                 entryFileNames: 'JavaScript/[name].js',
