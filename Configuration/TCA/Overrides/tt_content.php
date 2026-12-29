@@ -466,6 +466,18 @@ $temporaryColumns = [
     ]
 );
 
+// Content Element: Page Header
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => 'Page Header',
+        'value' => 'pageheader',
+        'icon' => 'content-header',
+        'group' => 'common',
+    ]
+);
+
 // Content Element: Card
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItem(
     'tt_content',
@@ -532,6 +544,7 @@ $GLOBALS['TCA']['tt_content']['types']['listgroup'] = [
             --palette--;;general,
             --palette--;;headers,
             tx_spark_card_header,
+            tx_spark_icon,
             tx_spark_items,
             tx_spark_card_footer,
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
@@ -582,6 +595,25 @@ $GLOBALS['TCA']['tt_content']['types']['hero'] = [
             tx_spark_height,
             tx_spark_overlay,
             tx_spark_hero_style,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
+            --palette--;;frames,
+            --palette--;;appearanceLinks,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language,
+            --palette--;;language,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:notes,
+            rowDescription,
+    ',
+];
+
+$GLOBALS['TCA']['tt_content']['types']['pageheader'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            --palette--;;headers,
+            tx_spark_button_text,
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
             --palette--;;frames,
             --palette--;;appearanceLinks,

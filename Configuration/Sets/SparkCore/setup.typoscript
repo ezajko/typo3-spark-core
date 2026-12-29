@@ -26,6 +26,7 @@ lib.contentElement {
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/ListGroup.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/CTA.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Hero.typoscript'
+@import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/PageHeader.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Card.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/CardGroup.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Grid.typoscript'

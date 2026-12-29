@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+    <span class="text-muted">
+        <f:if condition="{item.data.icon}">
+            <i class="{item.data.icon} me-2" aria-hidden="true"></i>
+        </f:if>
+        {item.data.header}
+    </span>
+    <span class="fw-bold text-end">{item.data.bodytext}</span>
+</div>
+</html>

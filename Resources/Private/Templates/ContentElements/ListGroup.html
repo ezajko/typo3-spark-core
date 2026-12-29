@@ -9,9 +9,14 @@
 
         <f:if condition="{isCard}">
             <f:then>
-                <div class="card">
+                <div class="card mb-4">
                     <f:if condition="{data.tx_spark_card_header}">
-                        <div class="card-header">{data.tx_spark_card_header}</div>
+                        <div class="card-header d-flex align-items-center">
+                            <f:if condition="{data.tx_spark_icon}">
+                                <i class="{data.tx_spark_icon} me-2" aria-hidden="true"></i>
+                            </f:if>
+                            <h5 class="card-title mb-0 fs-6 fw-bold">{data.tx_spark_card_header}</h5>
+                        </div>
                     </f:if>
 
                     <div class="list-group list-group-flush">

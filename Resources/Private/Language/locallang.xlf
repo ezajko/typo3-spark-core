@@ -132,6 +132,9 @@
             <trans-unit id="search.results_per_page">
                 <source>Results per page</source>
             </trans-unit>
+            <trans-unit id="pageheader.apply_now">
+                <source>Apply now</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

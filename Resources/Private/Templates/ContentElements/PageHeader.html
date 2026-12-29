@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Main">
+    <section id="c{data.uid}" class="hero hero-xs bg-primary text-white hero-pageheader">
+        <div class="hero-content container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 text-start">
+                    <f:if condition="{data.tx_spark_kicker}">
+                        <span class="badge bg-white text-primary mb-2">{data.tx_spark_kicker}</span>
+                    </f:if>
+                    <h1 class="hero-title mb-2">{data.header}</h1>
+                    <f:if condition="{data.subheader}">
+                        <p class="hero-subtitle text-white-50 mb-0">{data.subheader}</p>
+                    </f:if>
+                </div>
+                <f:if condition="{data.header_link}">
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                        <f:link.typolink parameter="{data.header_link}" class="btn btn-light text-primary fw-bold px-4 py-2">
+                            <f:if condition="{data.tx_spark_button_text}">
+                                <f:then>{data.tx_spark_button_text}</f:then>
+                                <f:else><f:translate key="pageheader.apply_now" extensionName="spark_core" /></f:else>
+                            </f:if>
+                        </f:link.typolink>
+                    </div>
+                </f:if>
+            </div>
+        </div>
+    </section>
+</f:section>
+
+</html>

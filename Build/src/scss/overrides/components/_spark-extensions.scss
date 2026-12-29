@@ -547,6 +547,31 @@ $spark-category-accents: (
     }
 }
 
+// Page Header Hero Variant
+.hero-pageheader.hero-xs {
+    min-height: 10rem;
+    padding: 1.5rem 0;
+
+    .hero-content {
+        text-align: left;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .hero-title {
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        margin-bottom: 0.5rem;
+        text-shadow: none;
+    }
+
+    .hero-subtitle {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 0;
+        text-shadow: none;
+    }
+}
+
 [data-site-theme="high-contrast"] {
     [class*="spark-accent-"],
     .spark-cat-2,

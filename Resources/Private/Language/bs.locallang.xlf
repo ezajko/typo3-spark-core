@@ -175,6 +175,10 @@
                 <source>Results per page</source>
                 <target>Rezultata po stranici</target>
             </trans-unit>
+            <trans-unit id="pageheader.apply_now">
+                <source>Apply now</source>
+                <target>Apliciraj odmah</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

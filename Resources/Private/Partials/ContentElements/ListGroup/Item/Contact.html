@@ -15,7 +15,12 @@
         style="width: 40px; height: 40px;">
         <i class="bi {iconClass} text-primary"></i>
     </div>
-    <div class="flex-grow-1 text-break">{item.data.bodytext}</div>
+    <div class="flex-grow-1 text-break">
+        <f:if condition="{item.data.header}">
+            <div class="fw-bold">{item.data.header}</div>
+        </f:if>
+        <div class="small text-muted">{item.data.bodytext}</div>
+    </div>
 </f:variable>
 <f:render partial="ListGroup/LinkWrapper" arguments="{item: item, content: content, extraClass: 'contact-list-item'}" />
 

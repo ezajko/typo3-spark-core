@@ -1,0 +1,4 @@
+tt_content.pageheader =< lib.contentElement
+tt_content.pageheader {
+    templateName = PageHeader
+}
