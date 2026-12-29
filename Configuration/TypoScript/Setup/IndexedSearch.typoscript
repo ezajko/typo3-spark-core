@@ -1,0 +1,112 @@
+# Indexed Search UI (Spark Design System)
+plugin.tx_indexedsearch {
+    settings {
+        displayLevel1Sections = 0
+        results {
+            titleCropAfter = 80
+        }
+        blind {
+            sections = 1
+            mediaType = 1
+            freeIndexUid = 1
+            indexingConfigurations = 1
+            groupBy = 1
+        }
+    }
+
+    view {
+        templateRootPaths.20 = EXT:spark_core/Resources/Private/Templates/Extensions/IndexedSearch/Templates/
+        partialRootPaths.20 = EXT:spark_core/Resources/Private/Partials/Extensions/IndexedSearch/Partials/
+    }
+
+    _LOCAL_LANG.bs {
+        form {
+            legend = Obrazac pretrage
+            searchFor = Pretraži
+            extResume = Prošireni sažetak
+            atATime = po stranici
+            orderBy = Sortiraj po
+            fromSection = Iz sekcije
+            freeIndexUid = Kategorija
+            searchIn = Pretraži u
+            match = Podudaranje
+            style = Prikaz
+            submit = Traži
+            addToSearch = Dodaj postojećim riječima pretrage
+            linkToRegularSearch = Osnovna pretraga
+            linkToAdvancedSearch = Napredna pretraga
+        }
+        searchTypes {
+            0 = Tačna riječ
+            1 = Dio riječi
+            2 = Početak riječi
+            3 = Kraj riječi
+            20 = Rečenica
+        }
+        defaultOperands {
+            0 = Sve riječi (I)
+            1 = Bilo koja riječ (ILI)
+        }
+        sections {
+            0 = Cijela web stranica
+            -1 = Samo ova stranica
+            -2 = Vrh + razina 1
+            -3 = Razina 2 i dalje
+            rootLevel1 = Razina 1
+            rootLevel1All = Sve stranice na razini 1
+            rootLevel2 = - Razina 2
+            rootLevel2All = - Sve stranice na razini 2
+        }
+        mediaTypes {
+            0 = Interne stranice
+            -1 = Svi mediji
+            -2 = Svi eksterni sadržaji
+        }
+        indexingConfigurations {
+            0 = Stranice
+            -1 = Sve, miješano
+            -2 = Sve, kategorizovano
+        }
+        sortOrders {
+            rank_flag = Težina/učestalost
+            rank_freq = Učestalost
+            rank_first = Blizu vrha
+            rank_count = Broj riječi
+            mtime = Datum izmjene
+            title = Naslov dokumenta
+            crdate = Datum kreiranja
+            descending = Opadajuće
+            ascending = Rastuće
+        }
+        groupBy {
+            sections = Hijerarhija sekcija
+            flat = Ravna lista
+        }
+        result {
+            page = stranica
+            pages = stranica
+            unnamedSection = Ostalo
+            path = Putanja
+            modified = Izmijenjeno
+            created = Kreirano
+            size = Veličina
+            noResult = Nisu pronađeni rezultati.
+            inSection = u sekciji
+            otherMatching = Ostale stranice koje odgovaraju u istom dokumentu
+        }
+        searchFor = Pretraga
+        searchFor {
+            or = ili
+            and = i
+            andnot = ali ne
+        }
+        displayResults {
+            previous = Prethodna
+            next = Sljedeća
+            page = Stranica
+        }
+        error {
+            noTypoScript = Greška: Provjerite da je TypoScript za Indexed Search plugin uključen.
+        }
+    }
+}

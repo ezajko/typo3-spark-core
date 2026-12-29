@@ -1,0 +1,139 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="spark-search">
+    <div class="spark-search-form p-3 p-md-4 mb-4">
+        <h1 class="h2 mb-3"><f:translate key="search.title" extensionName="spark_core" /></h1>
+        <f:form action="search" method="post" id="tx_indexedsearch" pageUid="{settings.targetPid}" class="spark-search-form-inner" role="search">
+            <div class="tx-indexedsearch-hidden-fields">
+                <f:form.hidden name="search[_sections]" value="0" />
+                <f:form.hidden name="search[_freeIndexUid]" id="tx_indexedsearch_freeIndexUid" value="_" />
+                <f:form.hidden name="search[pointer]" id="tx_indexedsearch_pointer" value="0" />
+                <f:form.hidden name="search[ext]" value="{searchParams.ext}" />
+                <f:form.hidden name="search[searchType]" value="{searchParams.searchType}" />
+                <f:form.hidden name="search[defaultOperand]" value="{searchParams.defaultOperand}" />
+                <f:form.hidden name="search[mediaType]" value="{searchParams.mediaType}" />
+                <f:form.hidden name="search[sortOrder]" value="{searchParams.sortOrder}" />
+                <f:form.hidden name="search[group]" value="{searchParams.group}" />
+                <f:form.hidden name="search[desc]" value="{searchParams.desc}" />
+                <f:form.hidden name="search[numberOfResults]" value="{searchParams.numberOfResults}" />
+                <f:form.hidden name="search[extendedSearch]" value="{searchParams.extendedSearch}" />
+            </div>
+            <fieldset class="border-0 p-0 m-0">
+                <legend class="visually-hidden"><f:translate key="search.form_legend" extensionName="spark_core" /></legend>
+                <div class="tx-indexedsearch-form">
+                    <label for="tx-indexedsearch-searchbox-sword" class="form-label fw-semibold">
+                        <f:translate key="form.searchFor" extensionName="IndexedSearch" />
+                    </label>
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+                        <f:form.textfield name="search[sword]" value="{sword}" id="tx-indexedsearch-searchbox-sword" class="form-control tx-indexedsearch-searchbox-sword" type="search" placeholder="{f:translate(key: 'search.placeholder', extensionName: 'spark_core')}" />
+                        <f:form.submit name="search[submitButton]" value="{f:translate(key: 'form.submit', extensionName: 'IndexedSearch')}" id="tx-indexedsearch-searchbox-button-submit" class="btn btn-primary tx-indexedsearch-searchbox-button" />
+                    </div>
+                </div>
+                <f:if condition="{searchParams.extendedSearch}">
+                    <div class="border-top mt-4 pt-4">
+                        <h2 class="h6 text-uppercase text-body-secondary mb-3">
+                            <f:translate key="search.advanced_options" extensionName="spark_core" />
+                        </h2>
+                        <div class="row g-3">
+                            <f:if condition="{showTypeSearch}">
+                                <f:if condition="{allSearchTypes}">
+                                    <div class="col-md-6 tx-indexedsearch-search-for">
+                                        <label for="tx-indexedsearch-selectbox-searchtype" class="form-label">
+                                            <f:translate key="form.match" extensionName="IndexedSearch" />
+                                        </label>
+                                        <f:form.select name="search[searchType]" options="{allSearchTypes}" value="{searchParams.searchType}" id="tx-indexedsearch-selectbox-searchtype" class="form-select tx-indexedsearch-selectbox-searchtype" />
+                                    </div>
+                                </f:if>
+                                <f:if condition="{allDefaultOperands}">
+                                    <div class="col-md-6">
+                                        <label for="tx-indexedsearch-selectbox-defaultoperand" class="form-label">
+                                            <f:translate key="search.word_combination" extensionName="spark_core" />
+                                        </label>
+                                        <f:form.select name="search[defaultOperand]" options="{allDefaultOperands}" value="{searchParams.defaultOperand}" id="tx-indexedsearch-selectbox-defaultoperand" class="form-select tx-indexedsearch-selectbox-defaultoperand" />
+                                    </div>
+                                </f:if>
+                            </f:if>
+                            <f:if condition="{allSections}">
+                                <div class="col-md-6 tx-indexedsearch-search-select-section">
+                                    <label for="tx-indexedsearch-selectbox-sections" class="form-label">
+                                        <f:translate key="form.fromSection" extensionName="IndexedSearch" />
+                                    </label>
+                                    <f:form.select name="search[sections]" options="{allSections}" value="{searchParams.sections}" id="tx-indexedsearch-selectbox-sections" class="form-select tx-indexedsearch-selectbox-sections" />
+                                </div>
+                            </f:if>
+                            <f:if condition="{allIndexConfigurations}">
+                                <div class="col-md-6 tx-indexedsearch-search-freeindexuid">
+                                    <label for="tx-indexedsearch-selectbox-freeIndexUid" class="form-label">
+                                        <f:translate key="form.freeIndexUid" extensionName="IndexedSearch" />
+                                    </label>
+                                    <f:form.select name="search[freeIndexUid]" options="{allIndexConfigurations}" value="{searchParams.freeIndexUid}" id="tx-indexedsearch-selectbox-freeIndexUid" class="form-select tx-indexedsearch-selectbox-freeIndexUid" />
+                                </div>
+                            </f:if>
+                            <f:if condition="{showSortOrders}">
+                                <div class="col-md-6 tx-indexedsearch-search-select-order">
+                                    <label for="tx-indexedsearch-selectbox-order" class="form-label">
+                                        <f:translate key="form.orderBy" extensionName="IndexedSearch" />
+                                    </label>
+                                    <div class="row g-2">
+                                        <div class="col-sm-7">
+                                            <f:form.select name="search[sortOrder]" options="{allSortOrders}" value="{searchParams.sortOrder}" id="tx-indexedsearch-selectbox-order" class="form-select tx-indexedsearch-selectbox-order" />
+                                        </div>
+                                        <div class="col-sm-5">
+                                            <label for="tx-indexedsearch-selectbox-desc" class="visually-hidden">
+                                                <f:translate key="search.sort_direction" extensionName="spark_core" />
+                                            </label>
+                                            <f:form.select name="search[sortDesc]" options="{allSortDescendings}" value="{searchParams.sortDesc}" id="tx-indexedsearch-selectbox-desc" class="form-select tx-indexedsearch-selectbox-desc" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </f:if>
+                            <f:if condition="{allNumberOfResults}">
+                                <div class="col-md-6 tx-indexedsearch-search-select-results">
+                                    <label for="tx-indexedsearch-selectbox-results" class="form-label">
+                                        <f:translate key="search.results_per_page" extensionName="spark_core" />
+                                    </label>
+                                    <f:form.select name="search[numberOfResults]" options="{allNumberOfResults}" value="{searchParams.numberOfResults}" id="tx-indexedsearch-selectbox-results" class="form-select tx-indexedsearch-selectbox-results" />
+                                </div>
+                            </f:if>
+                            <f:if condition="{allGroups}">
+                                <div class="col-md-6 tx-indexedsearch-search-select-group">
+                                    <label for="tx-indexedsearch-selectbox-group" class="form-label">
+                                        <f:translate key="form.style" extensionName="IndexedSearch" />
+                                    </label>
+                                    <f:form.select name="search[group]" options="{allGroups}" value="{searchParams.group}" id="tx-indexedsearch-selectbox-group" class="form-select tx-indexedsearch-selectbox-group" />
+                                    <f:if condition="{settings.blind.extResume} == 0">
+                                        <div class="form-check mt-2">
+                                            <f:form.checkbox name="search[extResume]" id="tx_indexedsearch_extResume" checked="{searchParams.extResume}" value="1" class="form-check-input" />
+                                            <label class="form-check-label" for="tx_indexedsearch_extResume">
+                                                <f:translate key="form.extResume" extensionName="IndexedSearch" />
+                                            </label>
+                                        </div>
+                                    </f:if>
+                                </div>
+                            </f:if>
+                        </div>
+                    </div>
+                </f:if>
+                <f:if condition="{settings.displayAdvancedSearchLink}">
+                    <div class="mt-3">
+                        <f:if condition="{searchParams.extendedSearch}">
+                            <f:then>
+                                <f:link.action action="form" arguments="{search: {sword: sword, extendedSearch: 0}}" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-search me-1" aria-hidden="true"></i>
+                                    <f:translate key="form.linkToRegularSearch" extensionName="IndexedSearch" />
+                                </f:link.action>
+                            </f:then>
+                            <f:else>
+                                <f:link.action action="form" arguments="{search: {sword: sword, extendedSearch: 1}}" class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-sliders me-1" aria-hidden="true"></i>
+                                    <f:translate key="form.linkToAdvancedSearch" extensionName="IndexedSearch" />
+                                </f:link.action>
+                            </f:else>
+                        </f:if>
+                    </div>
+                </f:if>
+            </fieldset>
+        </f:form>
+    </div>
+</div>
+</html>

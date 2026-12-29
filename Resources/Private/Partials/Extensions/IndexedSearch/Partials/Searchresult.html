@@ -1,0 +1,50 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:is="http://typo3.org/ns/TYPO3/CMS/IndexedSearch/ViewHelpers" data-namespace-typo3-fluid="true">
+<div class="tx-indexedsearch-res">
+    <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+        <h2 class="h5 mb-0 tx-indexedsearch-title">
+            <f:if condition="{settings.displayResultNumber}">
+                <span class="tx-indexedsearch-result-number badge bg-body-tertiary text-body border me-1">{row.result_number}</span>
+            </f:if>
+            {row.title -> f:format.raw()}
+        </h2>
+        <span class="badge bg-body-tertiary text-body border flex-shrink-0 tx-indexedsearch-percent">
+            <span class="visually-hidden"><f:translate key="search.rating" extensionName="spark_core" />: </span>
+            {is:searchResult.rating(firstRow: firstRow, sortOrder: searchParams.sortOrder, row: row)}
+        </span>
+    </div>
+    <f:if condition="{row.headerOnly} == 0">
+        <p class="tx-indexedsearch-description">{row.description -> f:format.raw()}</p>
+        <div class="tx-indexedsearch-meta tx-indexedsearch-info">
+            <span class="tx-indexedsearch-text-item-path">
+                <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>
+                <span class="visually-hidden"><f:translate key="result.path" extensionName="IndexedSearch" />: </span>
+                <span class="tx-indexedsearch-path">{row.path -> f:format.raw()}</span>
+            </span>
+            <f:if condition="{row.created}">
+                <span class="tx-indexedsearch-text-item-crdate">
+                    <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>
+                    <f:translate key="result.created" extensionName="IndexedSearch" />:
+                    <f:format.date format="d.m.Y">@{row.created}</f:format.date>
+                </span>
+            </f:if>
+            <f:if condition="{row.modified}">
+                <span class="tx-indexedsearch-text-item-mtime">
+                    <i class="bi bi-calendar-check me-1" aria-hidden="true"></i>
+                    <f:translate key="result.modified" extensionName="IndexedSearch" />:
+                    <f:format.date format="d.m.Y">@{row.modified}</f:format.date>
+                </span>
+            </f:if>
+        </div>
+    </f:if>
+    <f:if condition="{row.headerOnly} == 1">
+        <p class="tx-indexedsearch-description">{row.description -> f:format.raw()}</p>
+    </f:if>
+    <f:if condition="{row.subresults}">
+        <div class="tx-indexedsearch-list ms-3 ps-3 border-start mt-3">
+            <f:for each="{row.subresults.items}" as="subrow">
+                <f:render partial="Searchresult" arguments="{row: subrow, searchParams: searchParams, firstRow: firstRow}" />
+            </f:for>
+        </div>
+    </f:if>
+</div>
+</html>

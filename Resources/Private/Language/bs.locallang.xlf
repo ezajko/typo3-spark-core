@@ -99,6 +99,82 @@
                 <source>Skip to main content</source>
                 <target>Preskoči na glavni sadržaj</target>
             </trans-unit>
+            <trans-unit id="search.title">
+                <source>Search</source>
+                <target>Pretraga</target>
+            </trans-unit>
+            <trans-unit id="search.form_legend">
+                <source>Search form</source>
+                <target>Obrazac pretrage</target>
+            </trans-unit>
+            <trans-unit id="search.placeholder">
+                <source>Enter a search term</source>
+                <target>Unesite pojam za pretragu</target>
+            </trans-unit>
+            <trans-unit id="search.results_for">
+                <source>Search results for</source>
+                <target>Rezultati pretrage za</target>
+            </trans-unit>
+            <trans-unit id="search.display_results">
+                <source>Displaying results %1$s to %2$s out of %3$s.</source>
+                <target>Prikazano je %1$s do %2$s od ukupno %3$s rezultata.</target>
+            </trans-unit>
+            <trans-unit id="search.no_results">
+                <source>No results found for your search.</source>
+                <target>Nisu pronađeni rezultati za vašu pretragu.</target>
+            </trans-unit>
+            <trans-unit id="search.advanced_options">
+                <source>Advanced options</source>
+                <target>Napredne opcije</target>
+            </trans-unit>
+            <trans-unit id="search.operator.or">
+                <source>or</source>
+                <target>ili</target>
+            </trans-unit>
+            <trans-unit id="search.operator.and">
+                <source>and</source>
+                <target>i</target>
+            </trans-unit>
+            <trans-unit id="search.operator.andnot">
+                <source>but not</source>
+                <target>ali ne</target>
+            </trans-unit>
+            <trans-unit id="search.sections">
+                <source>Sections</source>
+                <target>Sekcije</target>
+            </trans-unit>
+            <trans-unit id="search.pagination">
+                <source>Search results pagination</source>
+                <target>Navigacija stranicama rezultata</target>
+            </trans-unit>
+            <trans-unit id="search.previous">
+                <source>Previous</source>
+                <target>Prethodna</target>
+            </trans-unit>
+            <trans-unit id="search.next">
+                <source>Next</source>
+                <target>Sljedeća</target>
+            </trans-unit>
+            <trans-unit id="search.page">
+                <source>Page %1$s</source>
+                <target>Stranica %1$s</target>
+            </trans-unit>
+            <trans-unit id="search.rating">
+                <source>Match</source>
+                <target>Podudaranje</target>
+            </trans-unit>
+            <trans-unit id="search.word_combination">
+                <source>Word combination</source>
+                <target>Kombinacija riječi</target>
+            </trans-unit>
+            <trans-unit id="search.sort_direction">
+                <source>Sort direction</source>
+                <target>Smjer sortiranja</target>
+            </trans-unit>
+            <trans-unit id="search.results_per_page">
+                <source>Results per page</source>
+                <target>Rezultata po stranici</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

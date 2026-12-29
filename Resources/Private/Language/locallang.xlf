@@ -75,6 +75,63 @@
             <trans-unit id="nav.skip_to_content">
                 <source>Skip to main content</source>
             </trans-unit>
+            <trans-unit id="search.title">
+                <source>Search</source>
+            </trans-unit>
+            <trans-unit id="search.form_legend">
+                <source>Search form</source>
+            </trans-unit>
+            <trans-unit id="search.placeholder">
+                <source>Enter a search term</source>
+            </trans-unit>
+            <trans-unit id="search.results_for">
+                <source>Search results for</source>
+            </trans-unit>
+            <trans-unit id="search.display_results">
+                <source>Displaying results %1$s to %2$s out of %3$s.</source>
+            </trans-unit>
+            <trans-unit id="search.no_results">
+                <source>No results found for your search.</source>
+            </trans-unit>
+            <trans-unit id="search.advanced_options">
+                <source>Advanced options</source>
+            </trans-unit>
+            <trans-unit id="search.operator.or">
+                <source>or</source>
+            </trans-unit>
+            <trans-unit id="search.operator.and">
+                <source>and</source>
+            </trans-unit>
+            <trans-unit id="search.operator.andnot">
+                <source>but not</source>
+            </trans-unit>
+            <trans-unit id="search.sections">
+                <source>Sections</source>
+            </trans-unit>
+            <trans-unit id="search.pagination">
+                <source>Search results pagination</source>
+            </trans-unit>
+            <trans-unit id="search.previous">
+                <source>Previous</source>
+            </trans-unit>
+            <trans-unit id="search.next">
+                <source>Next</source>
+            </trans-unit>
+            <trans-unit id="search.page">
+                <source>Page %1$s</source>
+            </trans-unit>
+            <trans-unit id="search.rating">
+                <source>Match</source>
+            </trans-unit>
+            <trans-unit id="search.word_combination">
+                <source>Word combination</source>
+            </trans-unit>
+            <trans-unit id="search.sort_direction">
+                <source>Sort direction</source>
+            </trans-unit>
+            <trans-unit id="search.results_per_page">
+                <source>Results per page</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

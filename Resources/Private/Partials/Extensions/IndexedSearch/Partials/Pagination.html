@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{pagination.previousPageNumber} || {pagination.nextPageNumber}">
+    <nav aria-label="{f:translate(key: 'search.pagination', extensionName: 'spark_core')}">
+        <ul class="pagination justify-content-center flex-wrap mb-0">
+            <f:if condition="{pagination.previousPageNumber}">
+                <li class="page-item">
+                    <a href="#" class="page-link tx-indexedsearch-page-selector" data-prefix="tx_indexedsearch" data-pointer="{pagination.previousPageNumber - 1}" data-free-index-uid="{freeIndexUid}" aria-label="{f:translate(key: 'search.previous', extensionName: 'spark_core')}">
+                        <i class="bi bi-chevron-left me-1" aria-hidden="true"></i>
+                        <span class="d-none d-sm-inline"><f:translate key="search.previous" extensionName="spark_core" /></span>
+                    </a>
+                </li>
+            </f:if>
+            <f:for each="{pagination.allPageNumbers}" as="pageNumber">
+                <f:variable name="pageAriaLabel"><f:translate key="search.page" extensionName="spark_core" arguments="{0: pageNumber}" /></f:variable>
+                <f:if condition="{pageNumber} == {searchParams.pointer + 1}">
+                    <f:then>
+                        <li class="page-item active" aria-current="page">
+                            <a href="#" class="page-link tx-indexedsearch-page-selector" data-prefix="tx_indexedsearch" data-pointer="{pageNumber - 1}" data-free-index-uid="{freeIndexUid}" aria-label="{pageAriaLabel}">{pageNumber}</a>
+                        </li>
+                    </f:then>
+                    <f:else>
+                        <li class="page-item">
+                            <a href="#" class="page-link tx-indexedsearch-page-selector" data-prefix="tx_indexedsearch" data-pointer="{pageNumber - 1}" data-free-index-uid="{freeIndexUid}" aria-label="{pageAriaLabel}">{pageNumber}</a>
+                        </li>
+                    </f:else>
+                </f:if>
+            </f:for>
+            <f:if condition="{pagination.nextPageNumber}">
+                <li class="page-item">
+                    <a href="#" class="page-link tx-indexedsearch-page-selector" data-prefix="tx_indexedsearch" data-pointer="{pagination.nextPageNumber - 1}" data-free-index-uid="{freeIndexUid}" aria-label="{f:translate(key: 'search.next', extensionName: 'spark_core')}">
+                        <span class="d-none d-sm-inline"><f:translate key="search.next" extensionName="spark_core" /></span>
+                        <i class="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </f:if>
+        </ul>
+    </nav>
+</f:if>
+</html>
