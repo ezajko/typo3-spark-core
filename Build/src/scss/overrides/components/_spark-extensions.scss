@@ -3,35 +3,61 @@
 // License: GPL-2.0-or-later
 
 // 1. Accent colour variants (opt-in via .spark-accent-*)
+// IEEE-derived palette. Each identity provides:
+// base = border/decorative colour, ink = accessible text/icon colour, soft = tint background.
 $spark-accents: (
-    blue: (#00629B, #e0f0fa),
-    teal: (#00897B, #e0f2f1),
-    green: (#2E7D32, #e8f5e9),
-    orange: (#f57c00, #fff3e0),
-    purple: (#8E24AA, #f3e5f5),
-    red: (#D32F2F, #ffebee)
+    // Legacy/generic tokens, retuned to IEEE palette
+    blue: (#00629B, #00629B, #e6f0f6),
+    teal: (#009CA6, #007377, #e0f2f4),
+    green: (#00843D, #006341, #e3f2e9),
+    orange: (#E87722, #B45309, #fcefe3),
+    purple: (#981D97, #772583, #f3e6f3),
+    red: (#BA0C2F, #BA0C2F, #f9e5ea),
+    // Sections
+    fakultet: (#002855, #002855, #e6eaf0),
+    studij: (#00629B, #00629B, #e6f0f6),
+    odsjeci: (#007377, #007377, #e0f1f2),
+    istrazivanje: (#E87722, #B45309, #fcefe3),
+    saradnja: (#006341, #006341, #e3f0ea),
+    aktuelnosti: (#75787B, #5F6265, #eef0f1),
+    // Departments
+    dept-ae: (#00B5E2, #006E85, #e0f5fb),
+    dept-ee: (#BA0C2F, #BA0C2F, #f9e5ea),
+    dept-ri: (#981D97, #981D97, #f3e6f3),
+    dept-tk: (#009CA6, #007377, #e0f2f4),
+    // Study program cycles
+    cycle-1: (#78BE20, #3F6A0B, #eff7e4),
+    cycle-2: (#FFA300, #8A5600, #fff4e0),
+    cycle-3: (#772583, #772583, #f2e5f3),
+    // Reserved identities
+    javne-nabavke: (#FFD100, #6B5600, #fff9db),
+    konkursi: (#861F41, #861F41, #f5e7ec)
 );
 
 @each $name, $values in $spark-accents {
     .spark-accent-#{$name} {
-        --spark-accent-color: #{nth($values, 1)};
-        --spark-accent-soft: #{nth($values, 2)};
+        --spark-accent-base: #{nth($values, 1)};
+        --spark-accent-ink: #{nth($values, 2)};
+        --spark-accent-color: #{nth($values, 2)};
+        --spark-accent-soft: #{nth($values, 3)};
     }
 }
 
 $spark-category-accents: (
-    2: (#f57c00, #fff3e0),
-    4: (#00629B, #e0f0fa),
-    7: (#8E24AA, #f3e5f5),
-    8: (#2E7D32, #e8f5e9),
-    9: (#00897B, #e0f2f1),
-    13: (#00629B, #e0f0fa)
+    2: (#861F41, #861F41, #f5e7ec),
+    4: (#75787B, #5F6265, #eef0f1),
+    7: (#772583, #772583, #f2e5f3),
+    8: (#006341, #006341, #e3f0ea),
+    9: (#007377, #007377, #e0f1f2),
+    13: (#FFD100, #6B5600, #fff9db)
 );
 
 @each $uid, $values in $spark-category-accents {
     .spark-cat-#{$uid} {
-        --spark-accent-color: #{nth($values, 1)};
-        --spark-accent-soft: #{nth($values, 2)};
+        --spark-accent-base: #{nth($values, 1)};
+        --spark-accent-ink: #{nth($values, 2)};
+        --spark-accent-color: #{nth($values, 2)};
+        --spark-accent-soft: #{nth($values, 3)};
     }
 }
 
@@ -40,7 +66,7 @@ $spark-category-accents: (
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--spark-accent-color, var(--bs-primary));
+    color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
     font-size: 0.76rem;
     font-weight: 700;
     line-height: 1.3;
@@ -67,7 +93,7 @@ $spark-category-accents: (
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);
     border: 1px solid var(--bs-border-color);
-    border-top: 4px solid var(--spark-accent-color, var(--bs-primary));
+    border-top: 4px solid var(--spark-accent-base, var(--spark-accent-color, var(--bs-primary)));
     box-shadow: var(--bs-box-shadow-sm);
     text-decoration: none;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -88,7 +114,7 @@ $spark-category-accents: (
         justify-content: center;
         flex-shrink: 0;
         background-color: var(--spark-accent-soft, var(--bs-tertiary-bg));
-        color: var(--spark-accent-color, var(--bs-primary));
+        color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
         font-size: 1.45rem;
     }
 
@@ -120,7 +146,7 @@ $spark-category-accents: (
 
 // 4. Accent variants for existing Bootstrap cards
 .card[class*="spark-accent-"] {
-    border-top: 4px solid var(--spark-accent-color, var(--bs-primary));
+    border-top: 4px solid var(--spark-accent-base, var(--spark-accent-color, var(--bs-primary)));
 
     .spark-card-icon {
         background-color: var(--spark-accent-soft, var(--bs-tertiary-bg)) !important;
@@ -134,7 +160,7 @@ $spark-category-accents: (
     }
 
     .card-footer .btn-link {
-        color: var(--spark-accent-color, var(--bs-primary));
+        color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
     }
 
     .card-img-top {
@@ -142,6 +168,20 @@ $spark-category-accents: (
         height: 180px;
         object-fit: cover;
     }
+}
+
+// 4b. Standard card icon block (opt-in via tx_spark_icon)
+.card .spark-card-icon {
+    min-height: 5.5rem;
+    padding: 1.25rem;
+    background-color: var(--spark-accent-soft, var(--bs-tertiary-bg));
+    color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
+    font-size: 2.25rem;
+    line-height: 1;
+}
+
+.card .spark-card-icon--top {
+    width: 100%;
 }
 
 // 5. Hero media-left variant
@@ -289,7 +329,7 @@ $spark-category-accents: (
         letter-spacing: 0.06em;
         text-transform: uppercase;
         background-color: var(--spark-accent-soft, var(--bs-primary-bg-subtle));
-        color: var(--spark-accent-color, var(--bs-primary));
+        color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
     }
 
     .spark-news-lead-slide {
@@ -321,7 +361,7 @@ $spark-category-accents: (
         align-items: center;
         justify-content: center;
         background-color: var(--spark-accent-soft, var(--bs-primary-bg-subtle));
-        color: var(--spark-accent-color, var(--bs-primary));
+        color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
         font-size: 4rem;
     }
 
@@ -339,7 +379,7 @@ $spark-category-accents: (
                 text-decoration: none;
 
                 &:hover {
-                    color: var(--spark-accent-color, var(--bs-primary));
+                    color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
                 }
             }
         }
@@ -371,7 +411,7 @@ $spark-category-accents: (
         margin-bottom: 0.65rem;
         background-color: var(--bs-body-bg);
         border-bottom: 1px solid var(--bs-border-color);
-        border-left: 4px solid var(--spark-accent-color, var(--bs-primary));
+        border-left: 4px solid var(--spark-accent-base, var(--spark-accent-color, var(--bs-primary)));
 
         &:last-child {
             margin-bottom: 0;
@@ -392,14 +432,14 @@ $spark-category-accents: (
                 text-decoration: none;
 
                 &:hover {
-                    color: var(--spark-accent-color, var(--bs-primary));
+                    color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
                 }
             }
         }
     }
 
     .spark-link-more {
-        color: var(--spark-accent-color, var(--bs-primary));
+        color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
         font-size: 0.86rem;
         font-weight: 600;
         text-decoration: none;
@@ -443,8 +483,8 @@ $spark-category-accents: (
 
         &:hover,
         &:focus-visible {
-            background-color: var(--spark-accent-color, var(--bs-primary));
-            border-color: var(--spark-accent-color, var(--bs-primary));
+            background-color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
+            border-color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
             color: #fff;
         }
 
@@ -465,12 +505,12 @@ $spark-category-accents: (
 
         &:hover,
         &:focus-visible {
-            border-color: var(--spark-accent-color, var(--bs-primary));
+            border-color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
         }
 
         &.is-active {
-            background-color: var(--spark-accent-color, var(--bs-primary));
-            border-color: var(--spark-accent-color, var(--bs-primary));
+            background-color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
+            border-color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
         }
 
         &:focus-visible {
@@ -508,18 +548,15 @@ $spark-category-accents: (
 }
 
 [data-site-theme="high-contrast"] {
-    .spark-accent-blue,
-    .spark-accent-teal,
-    .spark-accent-green,
-    .spark-accent-orange,
-    .spark-accent-purple,
-    .spark-accent-red,
+    [class*="spark-accent-"],
     .spark-cat-2,
     .spark-cat-4,
     .spark-cat-7,
     .spark-cat-8,
     .spark-cat-9,
     .spark-cat-13 {
+        --spark-accent-base: #000;
+        --spark-accent-ink: #000;
         --spark-accent-color: #000;
         --spark-accent-soft: #fff;
     }

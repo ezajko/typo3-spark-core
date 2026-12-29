@@ -41,51 +41,60 @@
             </f:if>
         </f:then>
         <f:else>
-    <f:variable name="mediaContent">
-        <f:if condition="{files.0}">
-            <f:then>
-                <f:image image="{files.0}"
-                    class="{f:if(condition: '{data.tx_spark_media_position} != top', then: 'img-fluid h-100 object-fit-cover w-100', else: 'card-img-top')}" />
-            </f:then>
-            <f:else>
-                <f:if condition="{data.tx_spark_icon}">
-                    <div class="{f:if(condition: '{data.tx_spark_media_position} != top', then: 'h-100 w-100', else: 'w-100')} spark-card-icon bg-body-tertiary d-flex align-items-center justify-content-center p-4"
-                        style="min-height: 200px;">
-                        <i class="{data.tx_spark_icon} text-secondary" style="font-size: 4rem;"></i>
-                    </div>
-                </f:if>
-            </f:else>
-        </f:if>
-    </f:variable>
+            <f:variable name="mediaPosition">{f:if(condition: data.tx_spark_media_position, then: data.tx_spark_media_position, else: 'top')}</f:variable>
+            <f:variable name="hasMedia" value="0" />
+            <f:if condition="{files.0}">
+                <f:variable name="hasMedia" value="1" />
+            </f:if>
+            <f:if condition="{data.tx_spark_icon} && !{files.0}">
+                <f:variable name="hasMedia" value="1" />
+            </f:if>
 
-    <f:if condition="{data.tx_spark_media_position} == 'top'">
-        <f:then>
-            <!-- Vertical (Top) -->
-            <div class="card h-100{accentClass}">
-                <f:if condition="{mediaContent}">
-                    <f:format.raw>{mediaContent}</f:format.raw>
-                </f:if>
-                <f:render section="CardContent" arguments="{_all}" />
-            </div>
-        </f:then>
-        <f:else>
-            <!-- Horizontal (Left/Right) -->
-            <div class="card mb-3 h-100{accentClass}">
-                <div class="row g-0 h-100">
-                    <f:if condition="{mediaContent}">
-                        <div
-                            class="col-md-4 {f:if(condition: '{data.tx_spark_media_position} == right', then: 'order-md-2')}">
-                            <f:format.raw>{mediaContent}</f:format.raw>
-                        </div>
-                    </f:if>
-                    <div
-                        class="{f:if(condition: mediaContent, then: 'col-md-8', else: 'col-12')} d-flex flex-column {f:if(condition: '{data.tx_spark_media_position} == right', then: 'order-md-1')}">
+            <f:if condition="{mediaPosition} == 'top' || !{hasMedia}">
+                <f:then>
+                    <!-- Vertical (Top / No Media) -->
+                    <div class="card h-100{accentClass}">
+                        <f:if condition="{mediaPosition} == 'top'">
+                            <f:if condition="{files.0}">
+                                <f:then>
+                                    <f:image image="{files.0}" class="card-img-top" />
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{data.tx_spark_icon}">
+                                        <div class="spark-card-icon spark-card-icon--top d-flex align-items-center justify-content-center">
+                                            <i class="{data.tx_spark_icon}" aria-hidden="true"></i>
+                                        </div>
+                                    </f:if>
+                                </f:else>
+                            </f:if>
+                        </f:if>
                         <f:render section="CardContent" arguments="{_all}" />
                     </div>
-                </div>
-            </div>
-        </f:else>
-    </f:if>
+                </f:then>
+                <f:else>
+                    <!-- Horizontal (Left/Right) -->
+                    <div class="card mb-3 h-100{accentClass}">
+                        <div class="row g-0 h-100">
+                            <div class="col-md-4 {f:if(condition: '{mediaPosition} == right', then: 'order-md-2')}">
+                                <f:if condition="{files.0}">
+                                    <f:then>
+                                        <f:image image="{files.0}"
+                                            class="img-fluid h-100 object-fit-cover w-100" />
+                                    </f:then>
+                                    <f:else>
+                                        <div class="spark-card-icon h-100 w-100 d-flex align-items-center justify-content-center">
+                                            <i class="{data.tx_spark_icon}" aria-hidden="true"></i>
+                                        </div>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                            <div class="col-md-8 d-flex flex-column {f:if(condition: '{mediaPosition} == right', then: 'order-md-1')}">
+                                <f:render section="CardContent" arguments="{_all}" />
+                            </div>
+                        </div>
+                    </div>
+                </f:else>
+            </f:if>
         </f:else>
     </f:if>
 
@@ -112,17 +121,10 @@
                     <f:then>
                         <f:link.typolink parameter="{data.tx_spark_header_link_url}"
                             class="text-decoration-none text-body stretched-link">
-                            <f:if condition="{data.tx_spark_icon} && {files.0}">
-                                <!-- Show small icon only if image is present (Big Icon mode unused) AND icon is set -->
-                                <i class="{data.tx_spark_icon} me-2 text-primary"></i>
-                            </f:if>
                             {data.header}
                         </f:link.typolink>
                     </f:then>
                     <f:else>
-                        <f:if condition="{data.tx_spark_icon} && {files.0}">
-                            <i class="{data.tx_spark_icon} me-2 text-primary"></i>
-                        </f:if>
                         {data.header}
                     </f:else>
                 </f:if>
