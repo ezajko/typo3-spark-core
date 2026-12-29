@@ -243,6 +243,8 @@ $spark-category-accents: (
 
 // 6. CTA gradient variant (opt-in via variant = gradient)
 .cta.cta-gradient {
+    width: 100%;
+    margin-bottom: 0;
     background: linear-gradient(120deg, #001521 0%, #003c5e 48%, #007a88 100%);
     border-color: transparent;
     color: #fff;
