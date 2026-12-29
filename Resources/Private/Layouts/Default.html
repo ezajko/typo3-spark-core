@@ -6,26 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{data.title}</title>
 
-    <script>
-        (function () {
-            try {
-                var mode = localStorage.getItem('ez-mode') || 'light';
-                var theme = localStorage.getItem('ez-theme') || 'blue';
-                document.documentElement.setAttribute('data-bs-theme', mode);
-                document.documentElement.setAttribute('data-site-theme', theme);
-            } catch (e) {
-                // Ignore storage access errors (e.g. private browsing restrictions)
-            }
-        })();
-    </script>
-
     <!-- Meta/Assets Sections -->
     <f:render section="HeaderAssets" optional="true" />
 </head>
 
 <body class="d-flex flex-column min-vh-100">
     <div class="site-wrapper">
-        <a class="skip-link visually-hidden-focusable" href="#main-content"><f:translate key="nav.skip_to_content" extensionName="spark_core" /></a>
+        <a class="skip-link visually-hidden-focusable" href="#main-content">Skip to main content</a>
 
         <!-- Header -->
         <f:render partial="Global/Header" arguments="{_all}" />
@@ -38,7 +25,6 @@
 
         <!-- JS Assets -->
         <f:render section="FooterAssets" optional="true" />
-    </div>
 </body>
 
 </html>

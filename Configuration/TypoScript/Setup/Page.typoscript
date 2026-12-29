@@ -155,6 +155,10 @@ page {
         site = EXT:spark_core/Resources/Public/Css/site.css
     }
 
+    includeJS {
+        themeInit = EXT:spark_core/Resources/Public/JavaScript/theme-init.js
+    }
+
     includeJSFooter {
         main = EXT:spark_core/Resources/Public/JavaScript/main.js
         main.defer = 1
