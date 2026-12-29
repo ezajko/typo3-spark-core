@@ -3,7 +3,7 @@
     <div class="d-flex align-items-center w-100">
         <i class="bi bi-file-earmark-text text-primary me-3 fs-3"></i>
         <div class="flex-grow-1">
-            <div class="fw-medium text-dark">{item.data.header}</div>
+            <div class="fw-medium text-body">{item.data.header}</div>
             <f:if condition="{item.files.0}">
                 <small class="text-muted text-uppercase">{item.files.0.extension} •
                     <f:format.bytes value="{item.files.0.originalFile.size}" />

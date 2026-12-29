@@ -4,7 +4,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // Find the active link
-    const activeLink = document.querySelector('.nav-tree .nav-link.active');
+    const activeLink = document.querySelector('.site-nav-tree .nav-link.active');
 
     if (activeLink) {
         // Traverse up to find all parent collapse elements

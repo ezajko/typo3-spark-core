@@ -4,7 +4,7 @@
             <i class="bi bi-link-45deg me-2"></i>
             <h5 class="card-title mb-0 text-white fs-6 fw-bold">
                 <f:if condition="{data.pid} == 0">
-                    <f:then>Brzi linkovi</f:then>
+                    <f:then><f:translate key="nav.quick_links" extensionName="spark_core" /></f:then>
                     <f:else>{data.pid -> f:cObject(typoscriptObjectPath: 'lib.pageTitle')}</f:else>
                 </f:if>
             </h5>

@@ -1,8 +1,9 @@
 <div class="offcanvas offcanvas-top text-bg-dark" tabindex="-1" id="slimMobileMenu"
     aria-labelledby="slimMobileMenuLabel" style="height: auto; min-height: 50vh;">
     <div class="offcanvas-header border-bottom border-secondary">
-        <h5 class="offcanvas-title" id="slimMobileMenuLabel">Brzi linkovi</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <h5 class="offcanvas-title" id="slimMobileMenuLabel"><f:translate key="nav.quick_links" extensionName="spark_core" /></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+            aria-label="{f:translate(key: 'nav.close_menu', extensionName: 'spark_core')}"></button>
     </div>
     <div class="offcanvas-body p-0">
         <div class="accordion accordion-flush bg-dark" id="accordionSlimMenu">
@@ -42,7 +43,7 @@
             <!-- Language -->
             <div class="accordion-item bg-dark text-white border-bottom border-secondary">
                 <div class="p-3 d-flex align-items-center justify-content-between">
-                    <span class="fw-bold">Jezik</span>
+                    <span class="fw-bold"><f:translate key="nav.language" extensionName="spark_core" /></span>
                     <div>
                         <f:for each="{languageMenu}" as="item" iteration="iter">
                             <f:if condition="{iter.isFirst}">
@@ -61,7 +62,7 @@
             <div class="accordion-item bg-dark text-white border-bottom border-secondary">
                 <div class="p-3">
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                        <span class="fw-bold">Način rada</span>
+                        <span class="fw-bold"><f:translate key="nav.appearance" extensionName="spark_core" /></span>
                         <div class="btn-group" role="group">
                             <button type="button" class="btn btn-sm btn-outline-light mode-btn-mobile active"
                                 data-mode="light">
@@ -72,17 +73,6 @@
                             </button>
                         </div>
                     </div>
-                    <!-- High Contrast (Placeholder/Visual only for now matching desktop decision) -->
-                    <!-- 
-                    <div class="d-flex align-items-center justify-content-between">
-                        <label class="form-check-label small fw-bold mb-0 text-white" for="mobileHighContrastSwitch">
-                            <i class="bi bi-eye-fill me-1"></i> Visoki kontrast
-                        </label>
-                        <div class="form-check form-switch m-0">
-                            <input class="form-check-input" type="checkbox" role="switch" id="mobileHighContrastSwitch" />
-                        </div>
-                    </div>
-                    -->
                 </div>
             </div>
 
@@ -93,7 +83,8 @@
                         <span class="input-group-text bg-dark border-secondary text-white-50"><i
                                 class="bi bi-search"></i></span>
                         <input class="form-control bg-dark border-secondary text-white shadow-none" type="search"
-                            placeholder="Pretraga..." aria-label="Search" />
+                            placeholder="{f:translate(key: 'nav.search_placeholder', extensionName: 'spark_core')}"
+                            aria-label="{f:translate(key: 'nav.search_label', extensionName: 'spark_core')}" />
                     </div>
                 </form>
             </div>
@@ -103,54 +94,55 @@
 </div>
 
 <style>
-    /* Custom overrides for dark accordion */
-    .accordion-button::after {
+    /* Scoped dark accordion overrides for the slim mobile menu only */
+    #slimMobileMenu .accordion-button::after {
         filter: invert(1);
     }
 
-    .accordion-button:not(.collapsed) {
-        color: white;
+    #slimMobileMenu .accordion-button:not(.collapsed) {
+        color: #fff;
         background-color: rgba(255, 255, 255, 0.1);
     }
 </style>
 
 <f:asset.script identifier="mobileThemeSwitcher">
     document.addEventListener('DOMContentLoaded', () => {
-    const storedModeMobile = localStorage.getItem('ez-mode') || 'light';
+        const storedModeMobile = localStorage.getItem('ez-mode') || 'light';
 
-    const updateMobileModeButtons = (mode) => {
-    document.querySelectorAll('.mode-btn-mobile').forEach((btn) => {
-    if (btn.getAttribute('data-mode') === mode) {
-    btn.classList.add('active', 'btn-light');
-    btn.classList.remove('btn-outline-light');
-    } else {
-    btn.classList.remove('active', 'btn-light');
-    btn.classList.add('btn-outline-light');
-    }
-    });
-    };
-    updateMobileModeButtons(storedModeMobile);
+        const updateMobileModeButtons = (mode) => {
+            document.querySelectorAll('.mode-btn-mobile').forEach((btn) => {
+                if (btn.getAttribute('data-mode') === mode) {
+                    btn.classList.add('active', 'btn-light');
+                    btn.classList.remove('btn-outline-light');
+                } else {
+                    btn.classList.remove('active', 'btn-light');
+                    btn.classList.add('btn-outline-light');
+                }
+            });
+        };
 
-    document.querySelectorAll('.mode-btn-mobile').forEach((btn) => {
-    btn.addEventListener('click', () => {
-    const mode = btn.getAttribute('data-mode');
-    if (mode) {
-    document.documentElement.setAttribute('data-bs-theme', mode);
-    localStorage.setItem('ez-mode', mode);
-    updateMobileModeButtons(mode);
+        updateMobileModeButtons(storedModeMobile);
 
-    // Sync desktop buttons
-    document.querySelectorAll('.mode-btn').forEach((dBtn) => {
-    if (dBtn.getAttribute('data-mode') === mode) {
-    dBtn.classList.add('active', 'btn-secondary');
-    dBtn.classList.remove('btn-outline-secondary');
-    } else {
-    dBtn.classList.remove('active', 'btn-secondary');
-    dBtn.classList.add('btn-outline-secondary');
-    }
-    });
-    }
-    });
-    });
+        document.querySelectorAll('.mode-btn-mobile').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const mode = btn.getAttribute('data-mode');
+                if (mode) {
+                    document.documentElement.setAttribute('data-bs-theme', mode);
+                    localStorage.setItem('ez-mode', mode);
+                    updateMobileModeButtons(mode);
+
+                    // Sync desktop buttons
+                    document.querySelectorAll('.mode-btn').forEach((dBtn) => {
+                        if (dBtn.getAttribute('data-mode') === mode) {
+                            dBtn.classList.add('active', 'btn-secondary');
+                            dBtn.classList.remove('btn-outline-secondary');
+                        } else {
+                            dBtn.classList.remove('active', 'btn-secondary');
+                            dBtn.classList.add('btn-outline-secondary');
+                        }
+                    });
+                }
+            });
+        });
     });
 </f:asset.script>

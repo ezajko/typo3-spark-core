@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" target-language="bs" datatype="plaintext" original="messages" date="2023-12-17T12:00:00Z" product-name="spark_core">
+        <header/>
+        <body>
+            <trans-unit id="footer.contact">
+                <source>Contact</source>
+                <target>Kontakt</target>
+            </trans-unit>
+            <trans-unit id="footer.quick_links">
+                <source>Quick Links</source>
+                <target>Brzi linkovi</target>
+            </trans-unit>
+            <trans-unit id="footer.links">
+                <source>Links</source>
+                <target>Linkovi</target>
+            </trans-unit>
+            <trans-unit id="footer.pid_corruption">
+                <source>Corruption Report</source>
+                <target>Prijava korupcije</target>
+            </trans-unit>
+            <trans-unit id="footer.pid_privacy">
+                <source>Privacy Policy</source>
+                <target>Politika privatnosti</target>
+            </trans-unit>
+            <trans-unit id="footer.pid_accessibility">
+                <source>Accessibility Statement</source>
+                <target>Izjava o pristupačnosti</target>
+            </trans-unit>
+            <trans-unit id="footer.pid_terms">
+                <source>Terms of Use</source>
+                <target>Uslovi korištenja</target>
+            </trans-unit>
+            <trans-unit id="footer.copyright_rights">
+                <source>All rights reserved.</source>
+                <target>Sva prava zadržana.</target>
+            </trans-unit>
+            <trans-unit id="nav.menu">
+                <source>Menu</source>
+                <target>Izbornik</target>
+            </trans-unit>
+            <trans-unit id="nav.back">
+                <source>Back</source>
+                <target>Nazad</target>
+            </trans-unit>
+            <trans-unit id="nav.toggle_submenu">
+                <source>Toggle submenu</source>
+                <target>Otvori podmeni</target>
+            </trans-unit>
+            <trans-unit id="nav.close_menu">
+                <source>Close menu</source>
+                <target>Zatvori meni</target>
+            </trans-unit>
+            <trans-unit id="nav.main_navigation">
+                <source>Main navigation</source>
+                <target>Glavna navigacija</target>
+            </trans-unit>
+            <trans-unit id="nav.quick_links">
+                <source>Quick links</source>
+                <target>Brzi linkovi</target>
+            </trans-unit>
+            <trans-unit id="nav.language">
+                <source>Language</source>
+                <target>Jezik</target>
+            </trans-unit>
+            <trans-unit id="nav.appearance">
+                <source>Appearance</source>
+                <target>Način rada</target>
+            </trans-unit>
+            <trans-unit id="nav.mode_light">
+                <source>Light</source>
+                <target>Svijetla</target>
+            </trans-unit>
+            <trans-unit id="nav.mode_dark">
+                <source>Dark</source>
+                <target>Tamna</target>
+            </trans-unit>
+            <trans-unit id="nav.search_placeholder">
+                <source>Search...</source>
+                <target>Pretraga...</target>
+            </trans-unit>
+            <trans-unit id="nav.search_submit">
+                <source>Search</source>
+                <target>Traži</target>
+            </trans-unit>
+            <trans-unit id="nav.search_label">
+                <source>Search</source>
+                <target>Pretraga</target>
+            </trans-unit>
+            <trans-unit id="nav.skip_to_content">
+                <source>Skip to main content</source>
+                <target>Preskoči na glavni sadržaj</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

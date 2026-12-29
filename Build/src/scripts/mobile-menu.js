@@ -7,16 +7,24 @@ document.addEventListener('DOMContentLoaded', function () {
     const navbarToggler = document.querySelector('.navbar-toggler'); // This is in HeaderBrand.astro
     const menuLevels = document.querySelectorAll('.mobile-menu-level');
 
-    // Open Menu
-    if (navbarToggler) {
-        navbarToggler.addEventListener('click', function () {
-            mobileMenuOverlay?.classList.add('active');
-        });
+    function setTogglerState(isOpen) {
+        if (navbarToggler) {
+            navbarToggler.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+    }
+
+    function openMenu() {
+        mobileMenuOverlay?.classList.add('active');
+        document.body.classList.add('mobile-menu-open');
+        setTogglerState(true);
     }
 
     // Close Menu
     function closeMenu() {
         mobileMenuOverlay?.classList.remove('active');
+        document.body.classList.remove('mobile-menu-open');
+        setTogglerState(false);
+
         // Reset to level 1
         setTimeout(() => {
             menuLevels.forEach((level) => {
@@ -25,7 +33,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     level.classList.add('active');
                 }
             });
+            document.querySelectorAll('.mobile-menu-toggle').forEach((toggle) => {
+                toggle.setAttribute('aria-expanded', 'false');
+            });
         }, 300);
+    }
+
+    // Open Menu
+    if (navbarToggler) {
+        navbarToggler.addEventListener('click', openMenu);
     }
 
     if (mobileMenuClose) {
@@ -40,23 +56,27 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Navigation Logic
-    document.querySelectorAll('.has-children > a').forEach((link) => {
-        link.addEventListener('click', function (e) {
+    // Submenu toggles
+    document.querySelectorAll('.mobile-menu-toggle').forEach((toggle) => {
+        toggle.addEventListener('click', function (e) {
             e.preventDefault();
-            const parentLi = this.parentElement;
-            const subMenu = parentLi?.querySelector('.mobile-menu-level');
+            const parentLi = this.closest('li.has-children');
+            const subMenu = parentLi?.querySelector(':scope > .mobile-menu-level');
             if (subMenu) {
                 subMenu.classList.add('active');
+                this.setAttribute('aria-expanded', 'true');
             }
         });
     });
 
+    // Back navigation
     document.querySelectorAll('.back-item a').forEach((link) => {
         link.addEventListener('click', function (e) {
             e.preventDefault();
             const currentLevel = this.closest('.mobile-menu-level');
+            const parentLi = currentLevel?.closest('li.has-children');
             currentLevel?.classList.remove('active');
+            parentLi?.querySelector(':scope > .mobile-menu-row > .mobile-menu-toggle')?.setAttribute('aria-expanded', 'false');
         });
     });
 

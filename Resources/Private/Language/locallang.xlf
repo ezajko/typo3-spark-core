@@ -27,6 +27,48 @@
             <trans-unit id="footer.copyright_rights">
                 <source>All rights reserved.</source>
             </trans-unit>
+            <trans-unit id="nav.menu">
+                <source>Menu</source>
+            </trans-unit>
+            <trans-unit id="nav.back">
+                <source>Back</source>
+            </trans-unit>
+            <trans-unit id="nav.toggle_submenu">
+                <source>Toggle submenu</source>
+            </trans-unit>
+            <trans-unit id="nav.close_menu">
+                <source>Close menu</source>
+            </trans-unit>
+            <trans-unit id="nav.main_navigation">
+                <source>Main navigation</source>
+            </trans-unit>
+            <trans-unit id="nav.quick_links">
+                <source>Quick links</source>
+            </trans-unit>
+            <trans-unit id="nav.language">
+                <source>Language</source>
+            </trans-unit>
+            <trans-unit id="nav.appearance">
+                <source>Appearance</source>
+            </trans-unit>
+            <trans-unit id="nav.mode_light">
+                <source>Light</source>
+            </trans-unit>
+            <trans-unit id="nav.mode_dark">
+                <source>Dark</source>
+            </trans-unit>
+            <trans-unit id="nav.search_placeholder">
+                <source>Search...</source>
+            </trans-unit>
+            <trans-unit id="nav.search_submit">
+                <source>Search</source>
+            </trans-unit>
+            <trans-unit id="nav.search_label">
+                <source>Search</source>
+            </trans-unit>
+            <trans-unit id="nav.skip_to_content">
+                <source>Skip to main content</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

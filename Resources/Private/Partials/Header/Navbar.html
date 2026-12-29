@@ -1,5 +1,5 @@
 <div class="site-nav-main site-header-navbar-wrapper">
-    <nav class="navbar navbar-expand-lg" aria-label="Navigazione principale">
+    <nav class="navbar navbar-expand-lg" aria-label="{f:translate(key: 'nav.main_navigation', extensionName: 'spark_core')}">
         <div class="container">
             <div class="collapse navbar-collapse d-none d-lg-block" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
@@ -53,8 +53,10 @@
                         </a>
                         <div class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px;">
                             <form class="d-flex" role="search">
-                                <input type="search" class="form-control me-2" placeholder="Pretraga..." />
-                                <button class="btn btn-primary" type="submit">Traži</button>
+                                <input type="search" class="form-control me-2"
+                                    placeholder="{f:translate(key: 'nav.search_placeholder', extensionName: 'spark_core')}"
+                                    aria-label="{f:translate(key: 'nav.search_label', extensionName: 'spark_core')}" />
+                                <button class="btn btn-primary" type="submit"><f:translate key="nav.search_submit" extensionName="spark_core" /></button>
                             </form>
                         </div>
                     </li>
