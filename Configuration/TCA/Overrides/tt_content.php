@@ -154,8 +154,61 @@ $temporaryColumns = [
                 ['label' => 'Light', 'value' => 'light'],
                 ['label' => 'Primary', 'value' => 'primary'],
                 ['label' => 'Dark', 'value' => 'dark'],
+                ['label' => 'Gradient', 'value' => 'gradient'],
             ],
             'default' => 'light',
+        ],
+    ],
+    'tx_spark_accent' => [
+        'exclude' => true,
+        'label' => 'Accent Color',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => 'Default (Brand Blue)', 'value' => ''],
+                ['label' => 'Blue', 'value' => 'blue'],
+                ['label' => 'Teal', 'value' => 'teal'],
+                ['label' => 'Green', 'value' => 'green'],
+                ['label' => 'Orange', 'value' => 'orange'],
+                ['label' => 'Purple', 'value' => 'purple'],
+                ['label' => 'Red', 'value' => 'red'],
+            ],
+            'default' => '',
+        ],
+    ],
+    'tx_spark_kicker' => [
+        'exclude' => true,
+        'label' => 'Kicker / Eyebrow',
+        'config' => [
+            'type' => 'input',
+            'eval' => 'trim',
+        ],
+    ],
+    'tx_spark_card_style' => [
+        'exclude' => true,
+        'label' => 'Card Style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => 'Default', 'value' => ''],
+                ['label' => 'Quick Link', 'value' => 'quick'],
+            ],
+            'default' => '',
+        ],
+    ],
+    'tx_spark_hero_style' => [
+        'exclude' => true,
+        'label' => 'Hero Style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => 'Default (Centered Background)', 'value' => ''],
+                ['label' => 'Media Left with Gradient Overlay', 'value' => 'media-left'],
+            ],
+            'default' => '',
         ],
     ],
     'tx_spark_alignment' => [
@@ -513,6 +566,7 @@ $GLOBALS['TCA']['tt_content']['types']['hero'] = [
             image,
             tx_spark_height,
             tx_spark_overlay,
+            tx_spark_hero_style,
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
             --palette--;;frames,
             --palette--;;appearanceLinks,
@@ -533,6 +587,7 @@ $GLOBALS['TCA']['tt_content']['types']['card'] = [
             --palette--;;headers,
             tx_spark_card_header,
             tx_spark_media_position,
+            tx_spark_card_style,
             image,
             tx_spark_icon,
             bodytext;Body Text;richtext:rte_transform[mode=ts_css],
@@ -686,6 +741,8 @@ $GLOBALS['TCA']['tt_content']['types']['spark_file_collection'] = [
     // Update Palette: Headers
     $GLOBALS['TCA']['tt_content']['palettes']['headers']['showitem'] = '
         header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+        --linebreak--,
+        tx_spark_kicker, tx_spark_accent,
         --linebreak--,
         tx_spark_header_link_text, tx_spark_header_link_url,
         --linebreak--,

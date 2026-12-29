@@ -1,6 +1,46 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="Default" />
 <f:section name="Main">
+    <f:variable name="accentClass">{f:if(condition: data.tx_spark_accent, then: ' spark-accent-{data.tx_spark_accent}')}</f:variable>
+    <f:if condition="{data.tx_spark_card_style} == 'quick'">
+        <f:then>
+            <f:if condition="{data.tx_spark_header_link_url}">
+                <f:then>
+                    <f:link.typolink parameter="{data.tx_spark_header_link_url}" class="spark-quick-card{accentClass}">
+                        <span class="spark-quick-icon">
+                            <f:if condition="{data.tx_spark_icon}">
+                                <f:then><i class="{data.tx_spark_icon}" aria-hidden="true"></i></f:then>
+                                <f:else><i class="bi bi-arrow-right" aria-hidden="true"></i></f:else>
+                            </f:if>
+                        </span>
+                        <span class="spark-quick-content">
+                            <strong>{data.header}</strong>
+                            <f:if condition="{data.bodytext}">
+                                <span>{data.bodytext -> f:format.stripTags()}</span>
+                            </f:if>
+                        </span>
+                        <i class="bi bi-arrow-right spark-quick-arrow" aria-hidden="true"></i>
+                    </f:link.typolink>
+                </f:then>
+                <f:else>
+                    <div class="spark-quick-card{accentClass}">
+                        <span class="spark-quick-icon">
+                            <f:if condition="{data.tx_spark_icon}">
+                                <f:then><i class="{data.tx_spark_icon}" aria-hidden="true"></i></f:then>
+                                <f:else><i class="bi bi-arrow-right" aria-hidden="true"></i></f:else>
+                            </f:if>
+                        </span>
+                        <span class="spark-quick-content">
+                            <strong>{data.header}</strong>
+                            <f:if condition="{data.bodytext}">
+                                <span>{data.bodytext -> f:format.stripTags()}</span>
+                            </f:if>
+                        </span>
+                    </div>
+                </f:else>
+            </f:if>
+        </f:then>
+        <f:else>
     <f:variable name="mediaContent">
         <f:if condition="{files.0}">
             <f:then>
@@ -9,7 +49,7 @@
             </f:then>
             <f:else>
                 <f:if condition="{data.tx_spark_icon}">
-                    <div class="{f:if(condition: '{data.tx_spark_media_position} != top', then: 'h-100 w-100', else: 'w-100')} bg-body-tertiary d-flex align-items-center justify-content-center p-4"
+                    <div class="{f:if(condition: '{data.tx_spark_media_position} != top', then: 'h-100 w-100', else: 'w-100')} spark-card-icon bg-body-tertiary d-flex align-items-center justify-content-center p-4"
                         style="min-height: 200px;">
                         <i class="{data.tx_spark_icon} text-secondary" style="font-size: 4rem;"></i>
                     </div>
@@ -21,7 +61,7 @@
     <f:if condition="{data.tx_spark_media_position} == 'top'">
         <f:then>
             <!-- Vertical (Top) -->
-            <div class="card h-100">
+            <div class="card h-100{accentClass}">
                 <f:if condition="{mediaContent}">
                     <f:format.raw>{mediaContent}</f:format.raw>
                 </f:if>
@@ -30,7 +70,7 @@
         </f:then>
         <f:else>
             <!-- Horizontal (Left/Right) -->
-            <div class="card mb-3 h-100">
+            <div class="card mb-3 h-100{accentClass}">
                 <div class="row g-0 h-100">
                     <f:if condition="{mediaContent}">
                         <div
@@ -44,6 +84,8 @@
                     </div>
                 </div>
             </div>
+        </f:else>
+    </f:if>
         </f:else>
     </f:if>
 

@@ -1,0 +1,446 @@
+// ETF UNSA - Additive extensions for accent colours, hero media layout and News lead list
+// Author: Ernedin Zajko <ezajko@root.ba>
+// License: GPL-2.0-or-later
+
+// 1. Accent colour variants (opt-in via .spark-accent-*)
+$spark-accents: (
+    blue: (#00629B, #e0f0fa),
+    teal: (#00897B, #e0f2f1),
+    green: (#2E7D32, #e8f5e9),
+    orange: (#f57c00, #fff3e0),
+    purple: (#8E24AA, #f3e5f5),
+    red: (#D32F2F, #ffebee)
+);
+
+@each $name, $values in $spark-accents {
+    .spark-accent-#{$name} {
+        --spark-accent-color: #{nth($values, 1)};
+        --spark-accent-soft: #{nth($values, 2)};
+    }
+}
+
+$spark-category-accents: (
+    2: (#f57c00, #fff3e0),
+    4: (#00629B, #e0f0fa),
+    7: (#8E24AA, #f3e5f5),
+    8: (#2E7D32, #e8f5e9),
+    9: (#00897B, #e0f2f1),
+    13: (#00629B, #e0f0fa)
+);
+
+@each $uid, $values in $spark-category-accents {
+    .spark-cat-#{$uid} {
+        --spark-accent-color: #{nth($values, 1)};
+        --spark-accent-soft: #{nth($values, 2)};
+    }
+}
+
+// 2. Section kicker
+.spark-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--spark-accent-color, var(--bs-primary));
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    margin: 0 0 0.5rem;
+
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 3px;
+        background: currentColor;
+    }
+}
+
+// 3. Quick-link card variant
+.spark-quick-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1.15rem;
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-top: 4px solid var(--spark-accent-color, var(--bs-primary));
+    box-shadow: var(--bs-box-shadow-sm);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bs-body-color);
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: var(--bs-box-shadow);
+    }
+
+    .spark-quick-icon {
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background-color: var(--spark-accent-soft, var(--bs-tertiary-bg));
+        color: var(--spark-accent-color, var(--bs-primary));
+        font-size: 1.45rem;
+    }
+
+    .spark-quick-content {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        strong {
+            font-size: 0.98rem;
+            line-height: 1.25;
+            font-weight: 700;
+        }
+
+        span {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: var(--bs-secondary-color);
+            margin-top: 0.15rem;
+        }
+    }
+
+    .spark-quick-arrow {
+        margin-left: auto;
+        flex-shrink: 0;
+        color: var(--bs-secondary-color);
+    }
+}
+
+// 4. Accent variants for existing Bootstrap cards
+.card[class*="spark-accent-"] {
+    border-top: 4px solid var(--spark-accent-color, var(--bs-primary));
+
+    .spark-card-icon {
+        background-color: var(--spark-accent-soft, var(--bs-tertiary-bg)) !important;
+        color: var(--spark-accent-color, var(--bs-primary)) !important;
+    }
+
+    .card-body .badge {
+        background-color: var(--spark-accent-soft, var(--bs-primary-bg-subtle)) !important;
+        color: var(--spark-accent-color, var(--bs-primary)) !important;
+        border-color: transparent !important;
+    }
+
+    .card-footer .btn-link {
+        color: var(--spark-accent-color, var(--bs-primary));
+    }
+
+    .card-img-top {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+}
+
+// 5. Hero media-left variant
+.hero.hero-media-left {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 36rem;
+    background-color: #001521;
+    color: #fff;
+
+    .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 45%;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg,
+                rgba(0, 21, 33, 0.94) 0%,
+                rgba(0, 60, 94, 0.84) 38%,
+                rgba(0, 98, 155, 0.34) 72%,
+                rgba(0, 98, 155, 0.10) 100%);
+    }
+
+    .hero-overlay {
+        display: none;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: left;
+        padding-top: 5.5rem;
+        padding-bottom: 5.5rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .spark-kicker {
+        color: #b3d9f2;
+        margin-bottom: 1.1rem;
+
+        &::before {
+            background: #f57c00;
+        }
+    }
+
+    h1,
+    h2,
+    h3,
+    .hero-title {
+        color: #fff;
+        font-size: clamp(2.1rem, 4vw, 3.35rem);
+        line-height: 1.12;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.2rem;
+        text-shadow: none;
+        overflow-wrap: anywhere;
+    }
+
+    p {
+        font-size: 1.15rem;
+        line-height: 1.55;
+        color: #e2e8f0;
+        max-width: 620px;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-weight: 600;
+    }
+
+    @media (max-width: 991.98px) {
+        min-height: 30rem;
+
+        .hero-content {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        min-height: 26rem;
+    }
+}
+
+// 6. CTA gradient variant (opt-in via variant = gradient)
+.cta.cta-gradient {
+    background: linear-gradient(120deg, #001521 0%, #003c5e 48%, #007a88 100%);
+    border-color: transparent;
+    color: #fff;
+
+    .cta-title {
+        color: #fff;
+    }
+
+    .cta-description {
+        color: #dbeafe;
+    }
+
+    .btn,
+    .btn-primary {
+        color: #fff;
+        background-color: transparent;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .btn:hover,
+    .btn:focus-visible,
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+        color: #003c5e;
+        background-color: #fff;
+        border-color: #fff;
+    }
+}
+
+// 7. News lead + compact list layout
+.spark-news-lead {
+    --spark-accent-color: var(--bs-primary);
+    --spark-accent-soft: var(--bs-primary-bg-subtle);
+
+    .spark-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background-color: var(--spark-accent-soft, var(--bs-primary-bg-subtle));
+        color: var(--spark-accent-color, var(--bs-primary));
+    }
+
+    .spark-news-lead-feature {
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--bs-body-bg);
+        border: 1px solid var(--bs-border-color);
+        box-shadow: var(--bs-box-shadow-sm);
+    }
+
+    .spark-news-lead-image {
+        display: block;
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+    }
+
+    .spark-news-lead-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--spark-accent-soft, var(--bs-primary-bg-subtle));
+        color: var(--spark-accent-color, var(--bs-primary));
+        font-size: 4rem;
+    }
+
+    .spark-news-lead-body {
+        padding: 1.4rem;
+
+        h3 {
+            font-size: 1.35rem;
+            line-height: 1.3;
+            font-weight: 700;
+            margin: 0.85rem 0 0.65rem;
+
+            a {
+                color: var(--bs-body-color);
+                text-decoration: none;
+
+                &:hover {
+                    color: var(--spark-accent-color, var(--bs-primary));
+                }
+            }
+        }
+
+        p {
+            color: var(--bs-secondary-color);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin-bottom: 1rem;
+        }
+    }
+
+    .spark-news-lead-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--bs-secondary-color);
+        font-size: 0.8rem;
+    }
+
+    .spark-news-lead-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .spark-news-lead-item {
+        padding: 1rem 0 1rem 1rem;
+        margin-bottom: 0.65rem;
+        background-color: var(--bs-body-bg);
+        border-bottom: 1px solid var(--bs-border-color);
+        border-left: 4px solid var(--spark-accent-color, var(--bs-primary));
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        h4 {
+            font-size: 0.98rem;
+            line-height: 1.35;
+            font-weight: 600;
+            margin: 0.3rem 0 0;
+
+            a {
+                color: var(--bs-body-color);
+                text-decoration: none;
+
+                &:hover {
+                    color: var(--spark-accent-color, var(--bs-primary));
+                }
+            }
+        }
+    }
+
+    .spark-link-more {
+        color: var(--spark-accent-color, var(--bs-primary));
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// --- Dark mode / High contrast adjustments (additive only) ---
+[data-bs-theme="dark"] {
+    .spark-quick-card {
+        background-color: var(--bs-body-bg);
+    }
+
+    .hero.hero-media-left {
+        background-color: #000;
+    }
+}
+
+[data-site-theme="high-contrast"] {
+    .spark-accent-blue,
+    .spark-accent-teal,
+    .spark-accent-green,
+    .spark-accent-orange,
+    .spark-accent-purple,
+    .spark-accent-red,
+    .spark-cat-2,
+    .spark-cat-4,
+    .spark-cat-7,
+    .spark-cat-8,
+    .spark-cat-9,
+    .spark-cat-13 {
+        --spark-accent-color: #000;
+        --spark-accent-soft: #fff;
+    }
+
+    .hero.hero-media-left {
+        &::after {
+            background: rgba(0, 0, 0, 0.88);
+        }
+
+        .spark-kicker {
+            color: #fff;
+        }
+    }
+
+    .cta.cta-gradient {
+        background: #000;
+        border: 2px solid #fff;
+        color: #fff;
+    }
+
+    .spark-news-lead-item,
+    .card[class*="spark-accent-"] {
+        border: 2px solid currentColor;
+    }
+}

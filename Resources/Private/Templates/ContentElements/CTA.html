@@ -8,7 +8,7 @@
     <f:variable name="heightClass"
         value="{f:if(condition: '{data.tx_spark_height} != \'auto\'', then: 'cta-{data.tx_spark_height}')}" />
     <f:variable name="btnClass"
-        value="{f:if(condition: '{data.tx_spark_variant} == \'primary\'', then: 'btn-outline-light', else: 'btn-primary')}" />
+        value="{f:if(condition: '{data.tx_spark_variant} == \'primary\' || {data.tx_spark_variant} == \'gradient\'', then: 'btn-outline-light', else: 'btn-primary')}" />
 
     <div class="cta {variantClass} {alignClass} {heightClass}">
         <div class="container cta-content">

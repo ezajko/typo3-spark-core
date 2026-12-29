@@ -1,5 +1,10 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:if condition="{data.header_layout} != 100">
+    <f:if condition="{data.tx_spark_kicker}">
+        <div class="spark-kicker {f:if(condition: data.tx_spark_accent, then: 'spark-accent-{data.tx_spark_accent}')}">
+            {data.tx_spark_kicker}
+        </div>
+    </f:if>
     <f:if condition="{data.header} || {data.subheader} || {data.date}">
         <f:render partial="Header/Header" arguments="{_all}" />
         <f:render partial="Header/SubHeader" arguments="{_all}" />
