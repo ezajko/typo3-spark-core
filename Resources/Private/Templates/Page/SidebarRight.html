@@ -1,6 +1,6 @@
 <f:layout name="Default" />
 <f:section name="Main">
-    <f:if condition="{heroContent}">
+    <f:if condition="{heroContent -> f:format.stripTags() -> f:format.trim()}">
         <div class="page-banner">
             {heroContent -> f:format.raw()}
         </div>
@@ -30,7 +30,7 @@
 
             <div class="page-content">
                 <div class="row">
-                    <f:if condition="{sidebarRightContent}">
+                    <f:if condition="{sidebarRightContent -> f:format.stripTags() -> f:format.trim()}">
                         <f:then>
                             <!-- Main Content -->
                             <div class="col-lg-9 mb-4 mb-lg-0 content-slot">
