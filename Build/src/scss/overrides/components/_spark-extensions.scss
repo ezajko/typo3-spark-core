@@ -332,12 +332,24 @@ $spark-category-accents: (
         color: var(--spark-accent-ink, var(--spark-accent-color, var(--bs-primary)));
     }
 
+    .spark-news-lead-slides {
+        display: grid;
+        align-items: stretch;
+    }
+
     .spark-news-lead-slide {
-        display: none;
+        grid-area: 1 / 1;
+        display: block;
+        min-width: 0;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
     }
 
     .spark-news-lead-slide.is-active {
-        display: block;
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
         animation: spark-news-lead-fade 0.35s ease;
     }
 
@@ -369,6 +381,11 @@ $spark-category-accents: (
         padding: 1.4rem;
 
         h3 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            min-height: 2.6em;
             font-size: 1.35rem;
             line-height: 1.3;
             font-weight: 700;
@@ -385,6 +402,11 @@ $spark-category-accents: (
         }
 
         p {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            overflow: hidden;
+            min-height: 4.65em;
             color: var(--bs-secondary-color);
             font-size: 0.95rem;
             line-height: 1.55;
@@ -397,6 +419,7 @@ $spark-category-accents: (
         flex-wrap: wrap;
         align-items: center;
         gap: 0.5rem;
+        min-height: 1.6rem;
         color: var(--bs-secondary-color);
         font-size: 0.8rem;
     }
@@ -422,6 +445,11 @@ $spark-category-accents: (
         }
 
         h4 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            min-height: 2.7em;
             font-size: 0.98rem;
             line-height: 1.35;
             font-weight: 600;
