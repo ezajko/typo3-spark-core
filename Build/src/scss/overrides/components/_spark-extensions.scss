@@ -427,18 +427,14 @@ $spark-category-accents: (
     .spark-news-lead-list {
         display: flex;
         flex-direction: column;
+        gap: 0.65rem;
     }
 
     .spark-news-lead-item {
         padding: 1rem 0 1rem 1rem;
-        margin-bottom: 0.65rem;
         background-color: var(--bs-body-bg);
         border-bottom: 1px solid var(--bs-border-color);
         border-left: 4px solid var(--spark-accent-base, var(--spark-accent-color, var(--bs-primary)));
-
-        &:last-child {
-            margin-bottom: 0;
-        }
 
         &.spark-news-lead-item--current {
             display: none;
