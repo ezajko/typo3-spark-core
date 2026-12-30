@@ -30,15 +30,25 @@
 
             <div class="page-content">
                 <div class="row">
-                    <!-- Main Content -->
-                    <div class="col-lg-9 mb-4 mb-lg-0 content-slot">
-                        {mainContent -> f:format.raw()}
-                    </div>
+                    <f:if condition="{sidebarRightContent}">
+                        <f:then>
+                            <!-- Main Content -->
+                            <div class="col-lg-9 mb-4 mb-lg-0 content-slot">
+                                {mainContent -> f:format.raw()}
+                            </div>
 
-                    <!-- Sidebar Right -->
-                    <div class="col-lg-3 content-slot">
-                        {sidebarRightContent -> f:format.raw()}
-                    </div>
+                            <!-- Sidebar Right -->
+                            <div class="col-lg-3 content-slot">
+                                {sidebarRightContent -> f:format.raw()}
+                            </div>
+                        </f:then>
+                        <f:else>
+                            <!-- Full width content when no right sidebar is used -->
+                            <div class="col-12 content-slot">
+                                {mainContent -> f:format.raw()}
+                            </div>
+                        </f:else>
+                    </f:if>
                 </div>
             </div>
 
