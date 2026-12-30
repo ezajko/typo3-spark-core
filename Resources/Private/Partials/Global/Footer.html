@@ -109,18 +109,20 @@
             </div>
 
             <!-- 3. Quick Links -->
-            <div class="col-lg-4 col-md-6 mb-4">
-                <h5>
-                    <f:translate key="footer.quick_links" extensionName="spark_core" />
-                </h5>
-                <f:if condition="{footerNavigation}">
-                    <ul class="list-unstyled">
-                        <f:for each="{footerNavigation}" as="item">
-                            <li class="mb-2"><a href="{item.link}">{item.title}</a></li>
-                        </f:for>
-                    </ul>
-                </f:if>
-            </div>
+            <f:if condition="{site.configuration.showFooterQuickLinks}">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5>
+                        <f:translate key="footer.quick_links" extensionName="spark_core" />
+                    </h5>
+                    <f:if condition="{footerNavigation}">
+                        <ul class="list-unstyled">
+                            <f:for each="{footerNavigation}" as="item">
+                                <li class="mb-2"><a href="{item.link}">{item.title}</a></li>
+                            </f:for>
+                        </ul>
+                    </f:if>
+                </div>
+            </f:if>
 
             <!-- 4. Legal / PIDS (only when configured) -->
             <f:if condition="{site.configuration.pidCorruption} || {site.configuration.pidPrivacy} || {site.configuration.pidAccessibility} || {site.configuration.pidTerms}">

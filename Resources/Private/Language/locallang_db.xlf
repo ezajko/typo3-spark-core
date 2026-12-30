@@ -71,6 +71,9 @@
             <trans-unit id="site.configuration.pidAccessibility">
                 <source>Accessibility Statement Link</source>
             </trans-unit>
+            <trans-unit id="site.configuration.showFooterQuickLinks">
+                <source>Show Quick Links in Footer</source>
+            </trans-unit>
             <trans-unit id="site.configuration.web">
                 <source>Web Address</source>
             </trans-unit>

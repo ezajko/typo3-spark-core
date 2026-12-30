@@ -180,6 +180,16 @@ defined('TYPO3') || die();
         'config' => $menuPidConfig,
     ];
 
+    // Footer display options
+    $GLOBALS['SiteConfiguration']['site']['columns']['showFooterQuickLinks'] = [
+        'label' => $ll . 'site.configuration.showFooterQuickLinks',
+        'config' => [
+            'type' => 'check',
+            'renderType' => 'checkboxToggle',
+            'default' => 1,
+        ],
+    ];
+
     // -----------------------------------------------------------------------------------------------------------------
     // PALETTES & TABS (SITE)
     // -----------------------------------------------------------------------------------------------------------------
@@ -191,7 +201,7 @@ defined('TYPO3') || die();
         'showitem' => 'logoParent, --linebreak--, logoMain, --linebreak--, logoMobile, --linebreak--, logoSmall',
     ];
     $GLOBALS['SiteConfiguration']['site']['palettes']['sparkPids'] = [
-        'showitem' => 'pidMainMenu, pidFooterMenu, pidSlimMenu, --linebreak--, pidCorruption, pidPrivacy, pidTerms, pidAccessibility',
+        'showitem' => 'pidMainMenu, pidFooterMenu, showFooterQuickLinks, pidSlimMenu, --linebreak--, pidCorruption, pidPrivacy, pidTerms, pidAccessibility',
     ];
     $GLOBALS['SiteConfiguration']['site']['palettes']['sparkSocial'] = [
         'showitem' => 'socialFacebook, socialInstagram, socialX, socialLinkedin, socialYoutube',
