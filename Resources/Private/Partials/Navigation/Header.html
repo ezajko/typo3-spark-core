@@ -9,8 +9,8 @@
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <f:for each="{mainnavigation}" as="item">
                         <li class="nav-item">
-                            <a class="nav-link {f:if(condition: item.active, then: 'active')}"
-                                href="{item.link}">{item.title}</a>
+                            <a class="nav-link" href="{item.link}"
+                                aria-current="{f:if(condition: item.active, then: 'page', else: 'false')}">{item.title}</a>
                         </li>
                     </f:for>
                 </ul>

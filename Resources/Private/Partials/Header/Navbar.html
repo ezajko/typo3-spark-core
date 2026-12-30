@@ -37,10 +37,10 @@
                                 <f:render partial="Header/Navbar/Dropdown" arguments="{item: item}" />
                             </f:case>
                             <f:defaultCase>
-                                <!-- Level 1: Direct Link -->
+                                <!-- Level 1: Direct Link (no active highlight for current page) -->
                                 <li class="nav-item">
-                                    <a class="nav-link {f:if(condition: item.active, then: 'active')}"
-                                        href="{item.link}">{item.title}</a>
+                                    <a class="nav-link" href="{item.link}"
+                                        aria-current="{f:if(condition: item.active, then: 'page', else: 'false')}">{item.title}</a>
                                 </li>
                             </f:defaultCase>
                         </f:switch>
