@@ -1,0 +1,23 @@
+tt_content.spark_timeline >
+tt_content.spark_timeline =< lib.contentElement
+tt_content.spark_timeline {
+    templateName = Timeline
+    dataProcessing {
+        10 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+        10 {
+            table = tx_spark_timelineitem
+            pidInList = this
+            where.field = uid
+            where.dataWrap = tt_content=|
+            orderBy = sorting
+            as = items
+            dataProcessing {
+                10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
+                10 {
+                    references.fieldName = image
+                    as = files
+                }
+            }
+        }
+    }
+}

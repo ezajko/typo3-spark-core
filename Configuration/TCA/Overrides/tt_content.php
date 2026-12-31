@@ -110,6 +110,54 @@ $temporaryColumns = [
             ],
         ],
     ],
+    'tx_spark_timeline_items' => [
+        'exclude' => true,
+        'label' => 'Timeline Items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_spark_timelineitem',
+            'foreign_field' => 'tt_content',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 199,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'levelLinksPosition' => 'bottom',
+                'useSortable' => true,
+                'showPossibleLocalizationRecords' => true,
+                'showRemovedLocalizationRecords' => true,
+                'showAllLocalizationLink' => true,
+                'showSynchronizationLink' => true,
+                'enabledControls' => [
+                    'info' => false,
+                ],
+            ],
+        ],
+    ],
+    'tx_spark_stat_items' => [
+        'exclude' => true,
+        'label' => 'Stat Items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_spark_statitem',
+            'foreign_field' => 'tt_content',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 24,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'levelLinksPosition' => 'bottom',
+                'useSortable' => true,
+                'showPossibleLocalizationRecords' => true,
+                'showRemovedLocalizationRecords' => true,
+                'showAllLocalizationLink' => true,
+                'showSynchronizationLink' => true,
+                'enabledControls' => [
+                    'info' => false,
+                ],
+            ],
+        ],
+    ],
     'tx_spark_card_header' => [
         'exclude' => true,
         'label' => 'Card Header',
@@ -538,6 +586,30 @@ $temporaryColumns = [
     ]
 );
 
+// Content Element: Timeline
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => 'Timeline',
+        'value' => 'spark_timeline',
+        'icon' => 'content-clock',
+        'group' => 'common',
+    ]
+);
+
+// Content Element: Stats / Key Figures
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => 'Stats / Key Figures',
+        'value' => 'spark_stats',
+        'icon' => 'content-special-indexed',
+        'group' => 'common',
+    ]
+);
+
 $GLOBALS['TCA']['tt_content']['types']['listgroup'] = [
     'showitem' => '
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
@@ -770,6 +842,47 @@ $GLOBALS['TCA']['tt_content']['types']['spark_file_collection'] = [
             --palette--;;general,
             --palette--;;headers,
             file_collections,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
+            --palette--;;frames,
+            --palette--;;appearanceLinks,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language,
+            --palette--;;language,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:notes,
+            rowDescription,
+    ',
+];
+
+// Spark Timeline
+$GLOBALS['TCA']['tt_content']['types']['spark_timeline'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            --palette--;;headers,
+            tx_spark_timeline_items,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
+            --palette--;;frames,
+            --palette--;;appearanceLinks,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language,
+            --palette--;;language,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:notes,
+            rowDescription,
+    ',
+];
+
+// Spark Stats / Key Figures
+$GLOBALS['TCA']['tt_content']['types']['spark_stats'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            --palette--;;headers,
+            tx_spark_columns,
+            tx_spark_stat_items,
         --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
             --palette--;;frames,
             --palette--;;appearanceLinks,

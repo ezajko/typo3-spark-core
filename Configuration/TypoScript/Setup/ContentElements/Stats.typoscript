@@ -1,0 +1,16 @@
+tt_content.spark_stats >
+tt_content.spark_stats =< lib.contentElement
+tt_content.spark_stats {
+    templateName = Stats
+    dataProcessing {
+        10 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+        10 {
+            table = tx_spark_statitem
+            pidInList = this
+            where.field = uid
+            where.dataWrap = tt_content=|
+            orderBy = sorting
+            as = items
+        }
+    }
+}

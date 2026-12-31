@@ -33,6 +33,8 @@ lib.contentElement {
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Accordion.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Tab.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Carousel.typoscript'
+@import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Timeline.typoscript'
+@import 'EXT:spark_core/Configuration/TypoScript/Setup/ContentElements/Stats.typoscript'
 
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/Page.typoscript'
 @import 'EXT:spark_core/Configuration/TypoScript/Setup/IndexedSearch.typoscript'

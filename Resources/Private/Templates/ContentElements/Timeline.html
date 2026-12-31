@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header">
+    <f:render partial="Header/All" arguments="{_all}" />
+</f:section>
+<f:section name="Main">
+    <f:if condition="{items}">
+        <div class="timeline{f:if(condition: data.tx_spark_accent, then: ' spark-accent-{data.tx_spark_accent}')}">
+            <f:for each="{items}" as="item">
+                <article class="timeline-item">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <span class="timeline-date mb-0">{item.data.date_label}</span>
+                        <f:if condition="{item.data.badge}">
+                            <span class="badge bg-body-tertiary text-body border fw-normal">{item.data.badge}</span>
+                        </f:if>
+                    </div>
+                    <f:if condition="{item.data.title}">
+                        <h3 class="timeline-title">
+                            <f:if condition="{item.data.link}">
+                                <f:then>
+                                    <f:link.typolink parameter="{item.data.link}" class="text-decoration-none text-body">
+                                        {item.data.title}
+                                    </f:link.typolink>
+                                </f:then>
+                                <f:else>{item.data.title}</f:else>
+                            </f:if>
+                        </h3>
+                    </f:if>
+                    <f:if condition="{item.data.bodytext}">
+                        <div class="timeline-body">
+                            <f:format.html>{item.data.bodytext}</f:format.html>
+                        </div>
+                    </f:if>
+                    <f:if condition="{item.files.0}">
+                        <div class="mt-2">
+                            <f:image image="{item.files.0}" maxWidth="720" class="img-fluid border" alt="{f:if(condition: item.files.0.alternative, then: item.files.0.alternative, else: item.data.title)}" loading="lazy" />
+                        </div>
+                    </f:if>
+                </article>
+            </f:for>
+        </div>
+    </f:if>
+</f:section>
+
+</html>

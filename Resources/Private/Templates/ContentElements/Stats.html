@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="Header">
+    <f:render partial="Header/All" arguments="{_all}" />
+</f:section>
+<f:section name="Main">
+    <f:if condition="{items}">
+        <f:variable name="cols" value="{data.tx_spark_columns -> f:or(alternative: '3')}" />
+        <f:switch expression="{cols}">
+            <f:case value="1"><f:variable name="colClass" value="row-cols-1" /></f:case>
+            <f:case value="2"><f:variable name="colClass" value="row-cols-1 row-cols-sm-2" /></f:case>
+            <f:case value="4"><f:variable name="colClass" value="row-cols-2 row-cols-md-4" /></f:case>
+            <f:case value="5"><f:variable name="colClass" value="row-cols-2 row-cols-md-3 row-cols-lg-5" /></f:case>
+            <f:case value="6"><f:variable name="colClass" value="row-cols-2 row-cols-md-3 row-cols-lg-6" /></f:case>
+            <f:defaultCase><f:variable name="colClass" value="row-cols-1 row-cols-sm-2 row-cols-lg-3" /></f:defaultCase>
+        </f:switch>
+
+        <div class="spark-stats{f:if(condition: data.tx_spark_accent, then: ' spark-accent-{data.tx_spark_accent}')}">
+            <div class="row {colClass} g-0 border-top border-start">
+                <f:for each="{items}" as="item">
+                    <div class="col">
+                        <div class="spark-stat-item h-100 p-3 p-md-4 border-end border-bottom bg-body position-relative">
+                            <f:if condition="{item.data.icon}">
+                                <i class="bi {item.data.icon} spark-stat-icon mb-2 d-inline-block" aria-hidden="true"></i>
+                            </f:if>
+                            <div class="spark-stat-value">{item.data.value}</div>
+                            <div class="spark-stat-label">
+                                <f:if condition="{item.data.link}">
+                                    <f:then>
+                                        <f:link.typolink parameter="{item.data.link}" class="text-decoration-none text-body stretched-link">
+                                            {item.data.label}
+                                        </f:link.typolink>
+                                    </f:then>
+                                    <f:else>{item.data.label}</f:else>
+                                </f:if>
+                            </div>
+                            <f:if condition="{item.data.note}">
+                                <div class="spark-stat-note mt-1">{item.data.note}</div>
+                            </f:if>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+        </div>
+    </f:if>
+</f:section>
+
+</html>
