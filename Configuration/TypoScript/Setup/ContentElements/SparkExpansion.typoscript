@@ -3,9 +3,14 @@ tt_content.spark_gallery =< lib.contentElement
 tt_content.spark_gallery {
     templateName = Gallery/Manual
     dataProcessing {
-        10 = TYPO3\CMS\Frontend\DataProcessing\GalleryProcessor
+        10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
         10 {
-            filesProcessedDataKey = gallery
+            references.fieldName = assets
+            as = files
+        }
+        20 = TYPO3\CMS\Frontend\DataProcessing\GalleryProcessor
+        20 {
+            filesProcessedDataKey = files
             mediaOrientation.field = imageorient
             numberOfColumns.field = imagecols
         }
